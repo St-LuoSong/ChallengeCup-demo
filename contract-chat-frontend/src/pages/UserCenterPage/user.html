@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户中心</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/src/pages/UserCenterPage/css/user.css">
+  <link rel="stylesheet" href="/src/pages/UserCenterPage/css/themes.css">
+</head>
+
+<body>
+  <div class="uc-wrapper d-flex">
+    <!-- 通用侧边栏 -->
+    <div class="uc-sidebar">
+      <div class="uc-sidebar-header">
+        <h5 class="mb-0">
+          <i class="bi bi-person-circle"></i>
+          <span data-i18n="userCenter">用户中心</span>
+        </h5>
+      </div>
+      <div class="uc-sidebar-content">
+        <div class="uc-sidebar-item" data-action="home">
+          <i class="bi bi-house-door"></i>
+          <span data-i18n="home">返回主页</span>
+        </div>
+        <div class="uc-sidebar-divider"></div>
+        <div class="uc-sidebar-item active" data-section="profile">
+          <i class="bi bi-person"></i>
+          <span data-i18n="profile">个人资料</span>
+        </div>
+        <div class="uc-sidebar-item" data-section="settings">
+          <i class="bi bi-gear"></i>
+          <span data-i18n="settings">账户设置</span>
+        </div>
+        <div class="uc-sidebar-item" data-section="security">
+          <i class="bi bi-shield-lock"></i>
+          <span data-i18n="security">账号安全</span>
+        </div>
+        <div class="uc-sidebar-item" data-section="sharing">
+          <i class="bi bi-share"></i>
+          <span data-i18n="sharing">分享链接</span>
+        </div>
+        <div class="uc-sidebar-item" data-section="history">
+          <i class="bi bi-clock-history"></i>
+          <span data-i18n="history">历史记录</span>
+        </div>
+        <!-- 管理员功能（仅管理员可见） -->
+        <div class="uc-sidebar-divider" id="adminDivider" style="display: none;"></div>
+        <div class="uc-sidebar-item" data-section="admin-ip" id="adminIpItem" style="display: none;">
+          <i class="bi bi-shield-check"></i>
+          <span data-i18n="ipManagement">IP管理</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="uc-main-content flex-grow-1">
+      <div class="uc-container container py-4">
+
+        <!-- 个人资料页面 -->
+        <div class="uc-section" id="profileSection">
+          <div class="uc-section-header mb-4">
+            <h2 class="uc-title">
+              <i class="bi bi-person-circle"></i>
+              <span data-i18n="profileTitle">个人资料</span>
+            </h2>
+          </div>
+
+          <!-- 资料卡片 -->
+          <div class="uc-card card p-4 mb-4">
+            <div class="d-flex align-items-center gap-4">
+              <div class="uc-avatar-wrapper">
+                <img id="uc-avatar" class="uc-avatar" src="/src/assets/Imgs/Index.png" alt="头像">
+                <div class="uc-avatar-overlay">
+                  <i class="bi bi-camera"></i>
+                </div>
+              </div>
+              <div class="uc-info flex-grow-1">
+                <div class="uc-info-row">
+                  <span class="uc-label"><i class="bi bi-person"></i> <span data-i18n="username">用户名</span>：</span>
+                  <span id="uc-username" class="uc-value">-</span>
+                </div>
+                <div class="uc-info-row">
+                  <span class="uc-label"><i class="bi bi-envelope"></i> <span data-i18n="email">邮箱</span>：</span>
+                  <span id="uc-email" class="uc-value">-</span>
+                </div>
+                <div class="uc-info-row">
+                  <span class="uc-label"><i class="bi bi-card-heading"></i> <span data-i18n="collegeId">学号</span>：</span>
+                  <span id="uc-college" class="uc-value">-</span>
+                </div>
+                <div class="uc-info-row">
+                  <span class="uc-label"><i class="bi bi-calendar"></i> <span data-i18n="registerTime">注册时间</span>：</span>
+                  <span id="uc-created" class="uc-value">-</span>
+                </div>
+                <div class="uc-info-row" id="uc-qq-row" style="display: none;">
+                  <span class="uc-label"><i class="bi bi-qq"></i> <span data-i18n="qqNumber">QQ号</span>：</span>
+                  <span id="uc-qq" class="uc-value">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 快捷操作 -->
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="uc-action-card card p-3 h-100">
+                <div class="text-center">
+                  <i class="bi bi-pencil-square uc-action-icon"></i>
+                  <h6 class="mt-2 mb-1">编辑资料</h6>
+                  <p class="text-muted small mb-2">修改个人信息</p>
+                  <button class="btn btn-outline-primary btn-sm" onclick="switchSection('settings')">
+                    前往设置 <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="uc-action-card card p-3 h-100">
+                <div class="text-center">
+                  <i class="bi bi-shield-lock uc-action-icon"></i>
+                  <h6 class="mt-2 mb-1">账号安全</h6>
+                  <p class="text-muted small mb-2">绑定邮箱/QQ</p>
+                  <button class="btn btn-outline-primary btn-sm" onclick="switchSection('security')">
+                    前往安全 <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="uc-action-card card p-3 h-100">
+                <div class="text-center">
+                  <i class="bi bi-share uc-action-icon"></i>
+                  <h6 class="mt-2 mb-1">分享链接</h6>
+                  <p class="text-muted small mb-2">管理分享链接</p>
+                  <button class="btn btn-outline-primary btn-sm" onclick="switchSection('sharing')">
+                    查看分享 <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 账户设置页面 -->
+        <div class="uc-section d-none" id="settingsSection">
+          <div class="uc-section-header mb-4">
+              <h2 class="uc-title">
+                <i class="bi bi-gear"></i>
+                <span data-i18n="settingsTitle">账户设置</span>
+              </h2>
+          </div>
+
+          <div class="row g-4">
+            <!-- 语言配置 -->
+            <div class="col-md-6">
+              <div class="uc-setting-card card p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                      <h5 class="mb-1"><i class="bi bi-translate"></i> <span data-i18n="languagePreference">语言偏好</span></h5>
+                      <p class="text-muted small mb-0" data-i18n="languageDesc">选择界面显示语言</p>
+                    </div>
+                  </div>
+                  <select id="uc-language-select" class="form-select">
+                    <option value="zh-CN">简体中文</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="en-US">English</option>
+                  </select>
+                <div id="uc-language-msg" class="mt-2"></div>
+              </div>
+            </div>
+
+            <!-- 主题配置 -->
+            <div class="col-md-6">
+              <div class="uc-setting-card card p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                      <h5 class="mb-1"><i class="bi bi-palette"></i> <span data-i18n="themeSettings">主题设置</span></h5>
+                      <p class="text-muted small mb-0" data-i18n="themeDesc">选择界面主题</p>
+                    </div>
+                  </div>
+                  <select id="uc-theme-select" class="form-select">
+                    <option value="light">浅色主题</option>
+                    <option value="dark">深色主题</option>
+                    <option value="blue">蓝色主题</option>
+                    <option value="green">绿色主题</option>
+                    <option value="purple">紫色主题</option>
+                    <option value="orange">橙色主题</option>
+                  </select>
+                <div id="uc-theme-msg" class="mt-2"></div>
+              </div>
+            </div>
+
+            <!-- 头像配置 -->
+            <div class="col-md-12">
+              <div class="uc-setting-card card p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div>
+                    <h5 class="mb-1"><i class="bi bi-image"></i> 头像设置</h5>
+                    <p class="text-muted small mb-0">上传或更新头像</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <img id="uc-avatar-preview" class="uc-avatar-preview" src="/src/assets/Imgs/Index.png"
+                    alt="头像预览">
+                  <div class="flex-grow-1">
+                    <input id="uc-avatar-input" type="file" accept="image/*" class="form-control mb-2">
+                    <small class="text-muted">支持 JPG、PNG、GIF、WebP 格式，建议尺寸 200x200 像素，最大 2MB</small>
+                    <div class="d-flex gap-2 mt-2">
+                      <button id="uc-avatar-save-btn" class="btn btn-primary btn-sm" style="display: none;">
+                        <i class="bi bi-check-circle"></i> 保存头像
+                      </button>
+                      <button id="uc-avatar-cancel-btn" class="btn btn-outline-secondary btn-sm" style="display: none;">
+                        <i class="bi bi-x-circle"></i> 取消
+                      </button>
+                    </div>
+                    <div id="uc-avatar-msg" class="mt-2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 账号安全页面 -->
+        <div class="uc-section d-none" id="securitySection">
+          <div class="uc-section-header mb-4">
+            <h2 class="uc-title">
+              <i class="bi bi-shield-lock"></i>
+              账号安全
+            </h2>
+          </div>
+
+          <div class="row g-4">
+            <!-- 绑定邮箱 -->
+            <div class="col-md-6">
+              <div class="uc-setting-card card p-4">
+                <h5 class="mb-3"><i class="bi bi-envelope"></i> 绑定邮箱</h5>
+                <div class="mb-3">
+                  <label class="form-label">当前密码</label>
+                  <input id="uc-sec-email-pwd" type="password" class="form-control" placeholder="请输入当前密码用于验证">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">新邮箱地址</label>
+                  <div class="input-group">
+                    <input id="uc-sec-email-input" type="email" class="form-control" placeholder="请输入新邮箱">
+                    <button id="uc-sec-email-btn" class="btn btn-primary">绑定</button>
+                  </div>
+                </div>
+                <div id="uc-sec-email-msg"></div>
+              </div>
+            </div>
+
+            <!-- 绑定QQ -->
+            <div class="col-md-6">
+              <div class="uc-setting-card card p-4">
+                <h5 class="mb-3"><i class="bi bi-qq"></i> 绑定QQ</h5>
+                <div class="mb-3">
+                  <label class="form-label">当前密码</label>
+                  <input id="uc-sec-qq-pwd" type="password" class="form-control" placeholder="请输入当前密码用于验证">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">QQ号</label>
+                  <div class="input-group">
+                    <input id="uc-sec-qq-input" type="text" class="form-control" placeholder="请输入QQ号（5-12位数字）">
+                    <button id="uc-sec-qq-btn" class="btn btn-primary">绑定</button>
+                  </div>
+                </div>
+                <div id="uc-sec-qq-msg"></div>
+              </div>
+            </div>
+
+            <!-- 退出登录 -->
+            <div class="col-md-12">
+              <div class="uc-setting-card card p-4">
+                <h5 class="mb-3"><i class="bi bi-box-arrow-right"></i> 退出登录</h5>
+                <p class="text-muted mb-3">退出当前账号，需要重新登录才能访问</p>
+                <button id="uc-leave-btn" class="btn btn-danger">
+                  <i class="bi bi-box-arrow-right"></i> 退出登录
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分享链接页面 -->
+        <div class="uc-section d-none" id="sharingSection">
+          <div class="uc-section-header mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <h2 class="uc-title mb-0">
+                <i class="bi bi-share"></i>
+                分享链接
+              </h2>
+              <button class="btn btn-primary" id="create-share-link-btn">
+                <i class="bi bi-plus-circle"></i> 创建分享链接
+              </button>
+            </div>
+          </div>
+
+
+          <!-- 分享链接列表 -->
+          <div class="card">
+            <div class="card-body">
+              <div id="share-links-list" class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>标题</th>
+                      <th>链接</th>
+                      <th>访问次数</th>
+                      <th>创建时间</th>
+                      <th>过期时间</th>
+                      <th>状态</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="share-links-tbody">
+                    <tr>
+                      <td colspan="7" class="text-center text-muted">加载中...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 历史记录页面 -->
+        <div class="uc-section d-none" id="historySection">
+          <div class="uc-section-header mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <h2 class="uc-title mb-0">
+                <i class="bi bi-clock-history"></i>
+                历史记录
+              </h2>
+              <div class="text-muted small">
+                <i class="bi bi-info-circle"></i> 仅显示公开数据，涉密信息已过滤
+              </div>
+            </div>
+          </div>
+
+          <!-- 历史记录列表 -->
+          <div class="card">
+            <div class="card-body">
+              <div id="history-list" class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th style="width: 10%;">序号</th>
+                      <th style="width: 30%;">问题</th>
+                      <th style="width: 40%;">回答摘要</th>
+                      <th style="width: 15%;">时间</th>
+                      <th style="width: 5%;">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-tbody">
+                    <tr>
+                      <td colspan="5" class="text-center text-muted">加载中...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- 空状态 -->
+              <div id="history-empty-state" class="text-center py-5" style="display: none;">
+                <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+                <p class="text-muted mt-3">暂无历史记录</p>
+                <a href="/" class="btn btn-primary mt-2">开始对话</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IP管理界面（仅管理员可见） -->
+        <div class="uc-section d-none" id="adminIpSection">
+          <div class="uc-section-header mb-4">
+            <h2 class="uc-title">
+              <i class="bi bi-shield-check"></i>
+              IP白名单/黑名单管理
+            </h2>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <!-- 添加IP -->
+              <div class="mb-4">
+                <h5 class="mb-3">添加IP</h5>
+                <div class="row g-2">
+                  <div class="col-md-4">
+                    <input type="text" class="form-control" id="ip-address-input" placeholder="请输入IP地址（如：192.168.1.1）">
+                  </div>
+                  <div class="col-md-3">
+                    <select class="form-select" id="ip-list-type-select">
+                      <option value="whitelist">白名单</option>
+                      <option value="blacklist">黑名单</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <input type="text" class="form-control" id="ip-reason-input" placeholder="添加原因（可选）">
+                  </div>
+                  <div class="col-md-1">
+                    <button class="btn btn-primary w-100" id="add-ip-btn">添加</button>
+                  </div>
+                </div>
+                <div id="ip-add-msg" class="mt-2"></div>
+              </div>
+
+              <!-- IP列表 -->
+              <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="mb-0">IP列表</h5>
+                  <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-outline-primary active" data-filter="all">全部</button>
+                    <button type="button" class="btn btn-outline-success" data-filter="whitelist">白名单</button>
+                    <button type="button" class="btn btn-outline-danger" data-filter="blacklist">黑名单</button>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-sm table-hover">
+                    <thead>
+                      <tr>
+                        <th>IP地址</th>
+                        <th>类型</th>
+                        <th>原因</th>
+                        <th>添加时间</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ip-list-tbody">
+                      <tr>
+                        <td colspan="5" class="text-center text-muted">加载中...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 创建分享链接模态框（放在body顶层，确保始终可用） -->
+  <div class="modal fade" id="createShareModal" tabindex="-1" aria-labelledby="createShareModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="createShareModalLabel">创建分享链接</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+        </div>
+        <div class="modal-body">
+          <div id="share-modal-msg"></div>
+          <div class="mb-3">
+            <label class="form-label">分享标题 <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="share-title-input" placeholder="请输入分享标题" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">分享链接 <span class="text-danger">*</span></label>
+            <input type="url" class="form-control" id="share-url-input" placeholder="https://example.com" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">分享描述（可选）</label>
+            <textarea class="form-control" id="share-desc-input" rows="3" placeholder="请输入分享描述"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">有效期（天）</label>
+            <input type="number" class="form-control" id="share-expires-input" value="30" min="1" max="365">
+            <small class="text-muted">留空或设置为0表示永久有效</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" class="btn btn-primary" id="share-submit-btn">创建</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- <script src="/src/pages/common/navbar.js"></script> -->
+    <script src="/src/pages/UserCenterPage/js/i18n.js"></script>
+    <script src="/src/pages/UserCenterPage/js/user.js"></script>
+</body>
+
+</html>

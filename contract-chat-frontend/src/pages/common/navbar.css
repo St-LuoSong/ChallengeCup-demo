@@ -1,0 +1,538 @@
+/* =============================================================================
+   通用导航栏样式
+   优化UI界面，提高用户交互体验，确保在所有页面下正常工作
+   ============================================================================= */
+
+/* =============================================================================
+   顶部导航栏样式
+   ============================================================================= */
+
+.cc-navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.cc-navbar:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cc-navbar .left {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex: 1;
+}
+
+.cc-navbar .brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.cc-navbar .brand:hover {
+  color: #f0f0f0;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.cc-navbar .nav-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cc-navbar .nav-links a {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  white-space: nowrap;
+}
+
+.cc-navbar .nav-links a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.cc-navbar .nav-links a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.cc-navbar .nav-links a:hover::before {
+  width: 80%;
+}
+
+.cc-navbar .right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =============================================================================
+   用户头像和菜单
+   ============================================================================= */
+
+.cc-navbar .user-menu {
+  position: relative;
+}
+
+.cc-navbar .avatar {
+  width: 100px !important;
+  height: 100px !important;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  object-fit: cover;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cc-navbar .avatar:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cc-navbar .avatar:active {
+  transform: scale(0.95);
+}
+
+/* 下拉菜单 */
+.cc-navbar .dropdown {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  max-width: 280px;
+  padding: 8px;
+  display: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1001;
+  overflow: hidden;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.cc-navbar .dropdown.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: dropdownFadeIn 0.3s ease;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cc-navbar .dropdown::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 20px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  transform: rotate(45deg);
+}
+
+.cc-navbar .dropdown a,
+.cc-navbar .dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 12px 14px;
+  color: #374151;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-navbar .dropdown a span,
+.cc-navbar .dropdown button span {
+  display: inline-block;
+}
+
+.cc-navbar .dropdown a::before,
+.cc-navbar .dropdown button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.cc-navbar .dropdown a:hover,
+.cc-navbar .dropdown button:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  color: #667eea;
+  transform: translateX(4px);
+}
+
+.cc-navbar .dropdown a:hover::before,
+.cc-navbar .dropdown button:hover::before {
+  transform: scaleY(1);
+}
+
+.cc-navbar .dropdown button {
+  color: #dc2626;
+}
+
+.cc-navbar .dropdown button:hover {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+  color: #dc2626;
+}
+
+.cc-navbar .dropdown button::before {
+  background: #dc2626;
+}
+
+/* 下拉菜单分隔线 */
+.cc-navbar .dropdown-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.1) 20%, rgba(0, 0, 0, 0.1) 80%, transparent 100%);
+  margin: 6px 8px;
+  border: none;
+}
+
+/* 登录按钮 */
+.cc-navbar .login-btn {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.cc-navbar .login-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cc-navbar .login-btn:active {
+  transform: translateY(0);
+}
+
+/* =============================================================================
+   首页浮动用户按钮（不占用高度）
+   ============================================================================= */
+
+.cc-user-fab {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  animation: fadeInDown 0.5s ease;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cc-user-fab .login-btn {
+  border: 2px solid rgba(102, 126, 234, 0.8);
+  color: #667eea;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 10px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.cc-user-fab .login-btn:hover {
+  background: #ffffff;
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+}
+
+.cc-user-fab .login-btn:active {
+  transform: translateY(0);
+}
+
+.cc-user-fab .user-menu {
+  position: relative;
+}
+
+.cc-user-fab .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid rgba(102, 126, 234, 0.3);
+  object-fit: cover;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  background: #ffffff;
+}
+
+.cc-user-fab .avatar:hover {
+  border-color: rgba(102, 126, 234, 0.6);
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 6px 24px rgba(102, 126, 234, 0.4);
+}
+
+.cc-user-fab .avatar:active {
+  transform: scale(0.95);
+}
+
+.cc-user-fab .dropdown {
+  position: absolute;
+  right: 0;
+  top: 60px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  max-width: 280px;
+  padding: 8px;
+  display: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1101;
+  overflow: hidden;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.cc-user-fab .dropdown.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: dropdownFadeIn 0.3s ease;
+}
+
+.cc-user-fab .dropdown::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 20px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  transform: rotate(45deg);
+}
+
+.cc-user-fab .dropdown a,
+.cc-user-fab .dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 12px 14px;
+  color: #374151;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-user-fab .dropdown a span,
+.cc-user-fab .dropdown button span {
+  display: inline-block;
+}
+
+.cc-user-fab .dropdown a::before,
+.cc-user-fab .dropdown button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.cc-user-fab .dropdown a:hover,
+.cc-user-fab .dropdown button:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  color: #667eea;
+  transform: translateX(4px);
+}
+
+.cc-user-fab .dropdown a:hover::before,
+.cc-user-fab .dropdown button:hover::before {
+  transform: scaleY(1);
+}
+
+.cc-user-fab .dropdown button {
+  color: #dc2626;
+}
+
+.cc-user-fab .dropdown button:hover {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+  color: #dc2626;
+}
+
+.cc-user-fab .dropdown button::before {
+  background: #dc2626;
+}
+
+/* 浮动按钮下拉菜单分隔线 */
+.cc-user-fab .dropdown-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.1) 20%, rgba(0, 0, 0, 0.1) 80%, transparent 100%);
+  margin: 6px 8px;
+  border: none;
+}
+
+/* =============================================================================
+   响应式设计
+   ============================================================================= */
+
+@media (max-width: 768px) {
+  .cc-navbar {
+    padding: 10px 12px;
+  }
+
+  .cc-navbar .left {
+    gap: 12px;
+  }
+
+  .cc-navbar .brand {
+    font-size: 1.1rem;
+  }
+
+  .cc-navbar .nav-links {
+    gap: 4px;
+  }
+
+  .cc-navbar .nav-links a {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .cc-navbar .avatar {
+    width: 100px !important;
+    height: 100px !important;
+  }
+
+  .cc-user-fab {
+    top: 12px;
+    right: 12px;
+  }
+
+  .cc-user-fab .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cc-user-fab .login-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cc-navbar .nav-links {
+    display: none; /* 小屏幕隐藏导航链接 */
+  }
+
+  .cc-navbar .brand {
+    font-size: 1rem;
+  }
+}
+
+/* =============================================================================
+   确保不影响其他页面样式
+   ============================================================================= */
+
+/* 使用高特异性选择器，避免样式冲突 */
+.cc-navbar *,
+.cc-user-fab * {
+  box-sizing: border-box;
+}
+
+/* 确保下拉菜单在最上层 */
+.cc-navbar .dropdown,
+.cc-user-fab .dropdown {
+  isolation: isolate;
+}

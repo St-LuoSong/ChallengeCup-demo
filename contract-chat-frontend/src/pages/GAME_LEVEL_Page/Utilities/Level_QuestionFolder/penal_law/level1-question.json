@@ -1,0 +1,204 @@
+{
+    "levelId": 1,
+    "levelTitle": "《网络诈骗案件》",
+    "levelDescription": "刑法·诈骗罪 + 电信网络诈骗 + 主观故意认定",
+    "background": "小陈通过社交软件冒充银行工作人员，诱导小王提供银行卡信息，骗取 3 万元。小王发现被骗后报警。案件进入刑事调查阶段。",
+    "questions": [
+      {
+        "id": 1,
+        "question": "小陈的行为触犯了什么罪？",
+        "options": [
+          "A. 侵占罪",
+          "B. 诈骗罪",
+          "C. 抢劫罪",
+          "D. 职务侵占罪"
+        ],
+        "correct": 1,
+        "explanation": "依据：《刑法》第266条诈骗罪",
+        "ability": "刑法罪名识别",
+        "abilityPoints": 6
+      },
+      {
+        "id": 2,
+        "question": "诈骗罪的主观要件是什么？",
+        "options": [
+          "A. 过失",
+          "B. 故意并非法占有目的",
+          "C. 误操作",
+          "D. 不慎行为"
+        ],
+        "correct": 1,
+        "explanation": "诈骗罪要求具有直接故意及非法占有目的",
+        "ability": "主观要件理解",
+        "abilityPoints": 8
+      },
+      {
+        "id": 3,
+        "question": "小陈要求小王提供银行卡信息，这属于哪种行为阶段？",
+        "options": [
+          "A. 犯罪预备",
+          "B. 犯罪实施",
+          "C. 犯罪未遂",
+          "D. 犯罪完成"
+        ],
+        "correct": 1,
+        "explanation": "依据：实际诱导取得财物信息，是犯罪实施行为",
+        "ability": "行为阶段识别",
+        "abilityPoints": 7
+      },
+      {
+        "id": 4,
+        "question": "小王主动提供信息，这对小陈犯罪构成影响吗？",
+        "options": [
+          "A. 不影响定罪",
+          "B. 构成正当防卫",
+          "C. 可免责",
+          "D. 属于协助犯罪"
+        ],
+        "correct": 0,
+        "explanation": "主观故意在于欺骗他人取得财物，不因受害人操作而消失",
+        "ability": "法律因果分析",
+        "abilityPoints": 6
+      },
+      {
+        "id": 5,
+        "question": "小陈骗取 3 万元，是否属于数额较大？",
+        "options": [
+          "A. 是，根据刑法量刑标准",
+          "B. 否，金额不大",
+          "C. 视银行认定",
+          "D. 需双方协商"
+        ],
+        "correct": 0,
+        "explanation": "依据：司法实践标准，3 万元属较大金额",
+        "ability": "量刑标准理解",
+        "abilityPoints": 5
+      },
+      {
+        "id": 6,
+        "question": "如果小陈系初犯，可否从轻处罚？",
+        "options": [
+          "A. 可以，法律允许从轻或减轻处罚",
+          "B. 不可以",
+          "C. 视受害人态度",
+          "D. 由银行决定"
+        ],
+        "correct": 0,
+        "explanation": "依据：刑法第67条，可考虑初犯、悔罪等情节",
+        "ability": "量刑情节分析",
+        "abilityPoints": 6
+      },
+      {
+        "id": 7,
+        "question": "诈骗行为通过网络进行，有何加重因素？",
+        "options": [
+          "A. 无影响",
+          "B. 电信网络诈骗，情节严重可加重处罚",
+          "C. 只考虑金额",
+          "D. 需受害人报警才加重"
+        ],
+        "correct": 1,
+        "explanation": "依据：《刑法》及司法解释，加重处罚因素包括使用电信网络手段",
+        "ability": "法条适用能力",
+        "abilityPoints": 8
+      },
+      {
+        "id": 8,
+        "question": "如果小陈在骗取钱款后主动退还，刑责如何？",
+        "options": [
+          "A. 可免除刑责",
+          "B. 可减轻处罚",
+          "C. 不影响判决",
+          "D. 必须退还一半"
+        ],
+        "correct": 1,
+        "explanation": "依据：刑法第67条自首、退赃可减轻处罚",
+        "ability": "情节减轻分析",
+        "abilityPoints": 7
+      },
+      {
+        "id": 9,
+        "question": "小陈使用多个虚假身份进行多次诈骗，法律评价为？",
+        "options": [
+          "A. 一次犯罪",
+          "B. 累计犯罪，量刑加重",
+          "C. 不构成犯罪",
+          "D. 视银行受害人决定"
+        ],
+        "correct": 1,
+        "explanation": "依据：累犯及多次犯罪可作为量刑加重因素",
+        "ability": "累犯认定能力",
+        "abilityPoints": 7
+      },
+      {
+        "id": 10,
+        "question": "小陈的行为如果只是玩笑但造成损失，法律评价如何？",
+        "options": [
+          "A. 不算犯罪",
+          "B. 仍属诈骗行为，依法处理",
+          "C. 可免罚",
+          "D. 需受害人原谅"
+        ],
+        "correct": 1,
+        "explanation": "刑法以实际欺骗结果及故意为认定标准",
+        "ability": "犯罪客观要件分析",
+        "abilityPoints": 6
+      },
+      {
+        "id": 11,
+        "question": "小陈在诈骗过程中威胁小王，这会如何影响定罪？",
+        "options": [
+          "A. 属抢劫罪",
+          "B. 属诈骗罪，可加重处罚",
+          "C. 不影响诈骗罪",
+          "D. 视小王态度而定"
+        ],
+        "correct": 1,
+        "explanation": "依据：威胁属于加重情节，可能影响量刑",
+        "ability": "情节判断能力",
+        "abilityPoints": 7
+      },
+      {
+        "id": 12,
+        "question": "本案最终合理法律处理模式？",
+        "options": [
+          "A. 仅返还钱款",
+          "B. 诈骗罪立案，退赃可减轻处罚",
+          "C. 民事赔偿即可",
+          "D. 不处理"
+        ],
+        "correct": 1,
+        "explanation": "综合诈骗罪构成要件及退赃、初犯情节，依法立案、追缴财产",
+        "ability": "综合归纳",
+        "abilityPoints": 10
+      }
+    ],
+    "evidences": [
+      {
+        "id": "evidence-1",
+        "name": "聊天记录",
+        "description": "显示小陈冒充银行工作人员，通过虚假信息诱导小王提供银行卡信息"
+      },
+      {
+        "id": "evidence-2",
+        "name": "银行流水",
+        "description": "小王账户被转走 3 万元，资金最终进入小陈控制账户"
+      },
+      {
+        "id": "evidence-3",
+        "name": "报警记录",
+        "description": "小王报警并提供证据，警方立案侦查"
+      },
+      {
+        "id": "evidence-4",
+        "name": "小陈陈述",
+        "description": "小陈承认通过网络诱骗取得银行卡信息，但辩称只是开玩笑"
+      },
+      {
+        "id": "evidence-5",
+        "name": "社交软件截图",
+        "description": "显示小陈使用虚假身份进行多次诈骗尝试"
+      }
+    ]
+  }
+  

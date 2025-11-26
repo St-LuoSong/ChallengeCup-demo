@@ -1,0 +1,62 @@
+.sidebar {
+    width: 260px;
+    background: #C0E7F8;
+    border-right: 1px solid #e9ecef;
+    height: 100vh;
+}
+
+.sidebar-header {
+    padding: 10px;
+}
+.sidebar-header-img {
+    width: 250px;
+    height: 60px;
+}
+.sidebar .menu-item {
+    padding: 14px 20px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.sidebar .menu-item:hover {
+    background-color: #D8EEF9;
+    border-radius: 6px;
+}
+
+/* 菜单项链接样式 - 移除下划线，设置黑色字体 */
+.sidebar .menu-item a {
+    text-decoration: none !important; /* 移除下划线 */
+    color: #333 !important; /* 黑色字体 */
+    font-weight: 600; /* 黑体 */
+    display: block; /* 占满整个菜单项区域 */
+    width: 100%;
+    height: 100%;
+    transition: color 0.2s ease;
+}
+
+.sidebar .menu-item a:hover {
+    color: #000 !important; /* 悬停时更深的黑色 */
+}
+
+.sidebar .menu-item a:visited {
+    color: #333 !important; /* 访问后保持黑色 */
+}
+
+.sidebar .menu-item a:focus {
+    outline: none; /* 移除焦点轮廓 */
+    color: #333 !important;
+}
+
+/* 关于我们按钮样式 */
+.about-us-btn {
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.about-us-btn:hover {
+    color: #333 !important;
+    transform: translateY(-1px);
+}
+
+.about-us-btn:active {
+    transform: translateY(0);
+}

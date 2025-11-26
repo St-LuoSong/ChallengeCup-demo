@@ -1,0 +1,627 @@
+/* 清除浏览器默认边距 */
+/* 重要部分 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* 禁止页面滚动 */
+  background-image: url("/src/assets/Imgs/lawbg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* 消息样式 - 优化布局，只在内容区域显示背景 */
+.user-message, .ai-message {
+    display: flex;
+    align-items: flex-start;
+    margin: 15px 0;
+    padding: 0;
+    text-align: left;
+    background: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.user-message {
+    flex-direction: row-reverse; /* 用户消息头像在右侧 */
+}
+
+.ai-message {
+    flex-direction: row; /* AI消息头像在左侧 */
+}
+
+/* 头像容器 */
+.avatar-container {
+    flex-shrink: 0;
+    margin: 0 10px;
+}
+
+/* 头像样式 */
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e0e0e0;
+}
+
+/* 文字头像（当图片加载失败时） */
+.text-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #007bff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* 消息内容 */
+.message-content {
+    max-width: 70%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    word-wrap: break-word;
+    line-height: 1.6;
+    transition: background-color 0.2s ease;
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+}
+
+.ai-message .message-content {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #333;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* AI消息包装器 */
+.message-wrapper {
+    max-width: 70%;
+    position: relative;
+}
+
+/* 操作按钮容器 */
+.message-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    margin-left: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* 鼠标悬停时显示按钮（用户消息和AI消息都支持） */
+.user-message:hover .message-actions,
+.ai-message:hover .message-actions {
+    opacity: 1;
+}
+
+/* 操作按钮样式 */
+.action-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color: #666;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.action-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #007bff;
+    color: #007bff;
+    transform: translateY(-1px);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+/* 特定按钮颜色 */
+.copy-btn:hover {
+    border-color: #28a745;
+    color: #28a745;
+    background-color: rgba(40, 167, 69, 0.1);
+}
+
+.retract-btn:hover {
+    border-color: #dc3545;
+    color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.resubmit-btn:hover {
+    border-color: #ffc107;
+    color: #e0a800;
+    background-color: rgba(255, 193, 7, 0.1);
+}
+
+.share-btn:hover {
+    border-color: #007bff;
+    color: #007bff;
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Markdown样式增强 */
+.message-content h1, .message-content h2, .message-content h3,
+.message-content h4, .message-content h5, .message-content h6 {
+    margin: 10px 0 5px 0;
+    color: #333;
+    font-weight: 600;
+}
+
+.message-content h1 {
+    font-size: 1.8em;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 8px;
+}
+
+.message-content h2 {
+    font-size: 1.5em;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 6px;
+}
+
+.message-content h3 {
+    font-size: 1.3em;
+}
+
+/* LaTeX公式样式 */
+.latex-inline {
+    display: inline;
+    font-style: italic;
+}
+
+.latex-block {
+    display: block;
+    text-align: center;
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 4px;
+}
+
+/* 代码块样式增强 */
+.code-with-lines {
+    position: relative;
+}
+
+.code-with-lines code {
+    display: block;
+    padding-left: 50px;
+    counter-reset: line;
+}
+
+.code-with-lines code::before {
+    content: counter(line);
+    counter-increment: line;
+    position: absolute;
+    left: 0;
+    width: 40px;
+    text-align: right;
+    padding-right: 10px;
+    color: #999;
+    border-right: 1px solid #e9ecef;
+    margin-right: 10px;
+}
+
+/* 高级缩进列表 */
+.message-content ul ul,
+.message-content ol ol,
+.message-content ul ol,
+.message-content ol ul {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* 序号编排增强 */
+.message-content ol {
+    counter-reset: item;
+    list-style-type: none;
+}
+
+.message-content ol > li {
+    counter-increment: item;
+    position: relative;
+    padding-left: 30px;
+}
+
+.message-content ol > li::before {
+    content: counter(item) ".";
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    color: #667eea;
+}
+
+.message-content p {
+    margin: 8px 0;
+}
+
+.message-content ul, .message-content ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.message-content li {
+    margin: 4px 0;
+}
+
+.message-content blockquote {
+    border-left: 4px solid #007bff;
+    margin: 10px 0;
+    padding-left: 15px;
+    color: #666;
+    font-style: italic;
+}
+
+/* 行内代码样式 - 由 code-block-enhancement.css 处理 */
+.message-content code:not(pre code) {
+    background-color: rgba(110, 118, 129, 0.4);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+/* 代码块样式 - 由 code-block-enhancement.css 处理 */
+.message-content pre {
+    /* 基础样式由 code-block-enhancement.css 提供 */
+    margin: 16px 0;
+}
+
+.message-content pre code {
+    /* 基础样式由 code-block-enhancement.css 提供 */
+    background: transparent;
+}
+
+.message-content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.message-content th, .message-content td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.message-content th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+/* AI消息加载状态 */
+.ai-message.loading {
+    opacity: 0.8;
+}
+
+.loading-content {
+    background-color: #f1f3f5 !important;
+    color: #666 !important;
+    font-style: italic;
+}
+
+/* 加载动画 */
+.loading-dots {
+    animation: loadingDots 1.5s infinite;
+}
+
+@keyframes loadingDots {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+    100% { content: ''; }
+}
+
+/* 粒子效果等待动画 */
+.particle-loading {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.particle-container {
+    position: relative;
+    width: 200px;
+    height: 60px;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    animation: particleFloat 2s infinite ease-in-out;
+    opacity: 0;
+}
+
+.particle:nth-child(1) {
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+    left: 40%;
+    animation-delay: 0.3s;
+}
+
+.particle:nth-child(3) {
+    left: 60%;
+    animation-delay: 0.6s;
+}
+
+.particle:nth-child(4) {
+    left: 80%;
+    animation-delay: 0.9s;
+}
+
+.particle:nth-child(5) {
+    left: 10%;
+    animation-delay: 1.2s;
+}
+
+.particle:nth-child(6) {
+    left: 30%;
+    animation-delay: 1.5s;
+}
+
+.particle:nth-child(7) {
+    left: 50%;
+    animation-delay: 1.8s;
+}
+
+.particle:nth-child(8) {
+    left: 70%;
+    animation-delay: 2.1s;
+}
+
+.particle:nth-child(9) {
+    left: 90%;
+    animation-delay: 2.4s;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(30px) scale(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-30px) scale(1);
+        opacity: 0;
+    }
+}
+
+.particle-loading-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #667eea;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+/* 打字机效果 */
+.typewriter {
+    display: inline-block;
+}
+
+.typewriter::after {
+    content: '|';
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* 禁用状态样式 */
+.chat-input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.send-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* 游戏列表样式 */
+.game-list {
+    padding-left: 20px;
+}
+
+.game-item {
+    margin: 8px 0;
+}
+
+.game-item a {
+    color: black;
+    font-weight: 600; /* 黑体 */
+    text-decoration: none;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.game-item a:hover {
+    background-color: #D8EEF9;
+    color: black;
+}
+
+.game-toggle {
+    cursor: pointer;
+}
+
+/* 书签容器样式 */
+.bookmarks-container {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* 增大标签间距 */
+    padding-right: 0;
+    /* 确保容器本身不拦截鼠标事件 */
+    pointer-events: none;
+}
+
+/* 恢复书签项目的鼠标事件 */
+.bookmarks-container .bookmark-item {
+    pointer-events: auto;
+}
+
+/* 书签项目样式 */
+.bookmark-item {
+    position: relative;
+    cursor: pointer;
+    transition: none; /* 移除transition，确保位置完全固定 */
+    /* 确保每个书签独立，不影响其他 */
+    isolation: isolate;
+    /* 固定宽度和高度，防止被拉长的标签影响 */
+    width: 40px;
+    height: 60px; /* 固定高度，确保标签有足够空间 */
+    flex-shrink: 0;
+    flex-grow: 0;
+    /* 确保位置固定 */
+    align-self: flex-end;
+    /* 确保overflow不会裁剪拉长的标签 */
+    overflow: visible;
+}
+
+/* 书签标签样式 */
+.bookmark-tab {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 8px;
+    border-radius: 8px 0 0 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 40px;
+    width: 40px;
+    box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.2);
+    transform: translateX(0);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    white-space: nowrap;
+    overflow: visible; /* 允许拉长时显示 */
+    position: absolute; /* 使用绝对定位，不影响其他元素 */
+    right: 0; /* 固定在右侧 */
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    /* 文本切换过渡效果 */
+    opacity: 1;
+    z-index: 1;
+}
+
+/* 隐藏书签内容（不再使用弹出框） */
+.bookmark-content {
+    display: none;
+}
+
+/* 悬停效果 - 拉长标签并切换文本 - 通过JS添加class控制 */
+.bookmark-item.hovered .bookmark-tab {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateX(-8px);
+    box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.3);
+    width: auto;
+    min-width: 140px;
+    max-width: 200px;
+    padding: 12px 16px;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    font-size: 15px;
+    /* 确保拉长时不影响其他元素 */
+    position: absolute;
+    right: 0;
+    z-index: 10; /* 提高层级，确保拉长时显示在其他元素之上 */
+}
+
+/* 不同书签的颜色主题 */
+.bookmark-item:nth-child(1) .bookmark-tab {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+}
+
+.bookmark-item:nth-child(2) .bookmark-tab {
+    background: linear-gradient(135deg, #4834d4 0%, #686de0 100%);
+}
+
+.bookmark-item:nth-child(3) .bookmark-tab {
+    background: linear-gradient(135deg, #00d2d3 0%, #54a0ff 100%);
+}
+
+.bookmark-item:nth-child(4) .bookmark-tab {
+    background: linear-gradient(135deg, #ff9ff3 0%, #f368e0 100%);
+}
+
+.bookmark-item:nth-child(5) .bookmark-tab {
+    background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+}
+
+/* 悬停时的颜色反转效果 - 通过JS添加class控制 */
+.bookmark-item:nth-child(1).hovered .bookmark-tab {
+    background: linear-gradient(135deg, #ee5a24 0%, #ff6b6b 100%);
+}
+
+.bookmark-item:nth-child(2).hovered .bookmark-tab {
+    background: linear-gradient(135deg, #686de0 0%, #4834d4 100%);
+}
+
+.bookmark-item:nth-child(3).hovered .bookmark-tab {
+    background: linear-gradient(135deg, #54a0ff 0%, #00d2d3 100%);
+}
+
+.bookmark-item:nth-child(4).hovered .bookmark-tab {
+    background: linear-gradient(135deg, #f368e0 0%, #ff9ff3 100%);
+}
+
+.bookmark-item:nth-child(5).hovered .bookmark-tab {
+    background: linear-gradient(135deg, #ff9ff3 0%, #feca57 100%);
+}

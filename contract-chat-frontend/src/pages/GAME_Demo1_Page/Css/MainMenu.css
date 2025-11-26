@@ -1,0 +1,2760 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =============================================================================
+   返回主页按钮样式
+   ============================================================================= */
+
+.back-btn-container {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    z-index: 2000;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back-home-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4),
+                0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.back-home-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.back-home-btn:hover::before {
+    left: 100%;
+}
+
+.back-home-btn:hover {
+    background: linear-gradient(135deg, rgba(118, 75, 162, 0.95) 0%, rgba(102, 126, 234, 0.95) 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5),
+                0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.back-home-btn:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.back-home-btn i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.back-home-btn:hover i {
+    transform: translateX(-3px) scale(1.1);
+}
+
+.back-btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .back-btn-container {
+        top: 15px;
+        left: 15px;
+    }
+    
+    .back-home-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+        gap: 8px;
+    }
+    
+    .back-home-btn i {
+        font-size: 16px;
+    }
+    
+    .back-btn-text {
+        display: none;
+    }
+    
+    .back-home-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        justify-content: center;
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-btn-container {
+        top: 10px;
+        left: 10px;
+    }
+    
+    .back-home-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-image: url("/src/pages/GAME_Demo1_Page/Utilities/quan.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.game-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 游戏主菜单模式下，移除game-card的样式，让背景图完全贴合 */
+#gameContent.game-main-menu-active {
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: relative;
+}
+
+/* 游戏主菜单时，game-container移除padding和限制宽度 */
+.game-container.game-main-menu-active {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+.game-head-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 95px;
+}
+
+.question-card {
+    background: #f8f9fa;
+    border-left: 4px solid #007bff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+
+/* 右侧书签 */
+.bookmark-btn {
+    position: fixed;
+    top: 40%;
+    right: 0;
+    transform: translateY(-50%);
+    background: #ffc107;
+    color: #212529;
+    padding: 10px 14px;
+    border-radius: 6px 0 0 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 1100;
+}
+.bookmark-btn.disabled {
+    background: #e0a800;
+    color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* 答题卡侧边栏 */
+.answer-card-panel {
+    position: absolute;
+    top: 0;
+    right: -300px; /* 外边缘：紧贴题目区域外侧 */
+    width: 280px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 1050;
+}
+.answer-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.answer-card-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+.answer-square {
+    height: 34px;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+.answer-square:hover { border-color: #007bff; }
+.answer-square.selected { background: #f0f8ff; border-color: #007bff; }
+.answer-square.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+.answer-square.incorrect { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+.answer-square.blank { background: #f8f9fa; color: #6c757d; }
+
+
+/* 错题收集弹窗 */
+.wrong-questions-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.wrong-questions-modal-overlay.show {
+    opacity: 1;
+}
+
+.wrong-questions-modal {
+    background: #fff;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.wrong-questions-modal-overlay.show .wrong-questions-modal {
+    transform: scale(1);
+}
+
+.wrong-questions-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 2px solid #e9ecef;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+
+.wrong-questions-modal-header h4 {
+    color: white;
+    margin: 0;
+}
+
+.wrong-questions-modal-header .btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.wrong-questions-modal-header .btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.wrong-questions-modal-body {
+    padding: 25px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.wrong-questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.wrong-question-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.wrong-question-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: #667eea;
+}
+
+.wrong-question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.wrong-question-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.wrong-question-date {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.wrong-question-title {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.wrong-question-text {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.wrong-question-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.answer-item {
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.answer-item.correct-answer {
+    background: #d4edda;
+    border-left: 4px solid #28a745;
+}
+
+.answer-item.user-answer {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+}
+
+.answer-label {
+    font-weight: 600;
+    color: #333;
+    min-width: 80px;
+}
+
+.answer-text {
+    color: #555;
+    flex: 1;
+}
+
+.wrong-question-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state i {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.wrong-questions-modal-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wrong-questions-modal-footer {
+    padding: 20px 25px;
+    border-top: 2px solid #e9ecef;
+    background: #f8f9fa;
+    border-radius: 0 0 15px 15px;
+}
+
+/* 错题集分页样式（参考知识问答页面） */
+.wrong-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #495057;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.pagination-btn:hover:not(.active):not(:disabled) {
+    background: #e9ecef;
+    border-color: #667eea;
+    color: #667eea;
+    transform: translateY(-2px);
+}
+
+.pagination-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+    padding: 0 8px;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+/* 自定义确认弹窗样式（居中显示，美化UI） */
+.custom-confirm-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.custom-confirm-modal-overlay.show {
+    opacity: 1;
+}
+
+.custom-confirm-modal-content {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 450px;
+    width: 90%;
+    max-height: 90vh;
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.custom-confirm-modal-overlay.show .custom-confirm-modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.custom-confirm-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    color: white;
+}
+
+.custom-confirm-modal-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.custom-confirm-modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.custom-confirm-modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.custom-confirm-modal-body {
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.custom-confirm-modal-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    display: inline-block;
+    color: #ffc107;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.custom-confirm-modal-message {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    word-wrap: break-word;
+}
+
+.custom-confirm-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: #f8f9fa;
+}
+
+.custom-confirm-modal-btn {
+    min-width: 100px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.custom-confirm-modal-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.custom-confirm-modal-btn.btn-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    border: none;
+    color: white;
+}
+
+.custom-confirm-modal-btn.btn-danger:hover {
+    background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+/* =============================================================================
+   好友功能样式
+   ============================================================================= */
+
+/* 好友模态窗口基础样式 */
+.friends-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.friends-modal-overlay.show {
+    opacity: 1;
+}
+
+.friends-modal {
+    background: #fff;
+    border-radius: 16px;
+    width: 1000px;
+    height: 700px;
+    max-width: 1000px;
+    max-height: 700px;
+    min-width: 1000px;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+/* 好友模态窗口内容包装器（包含侧边栏和主内容） */
+.friends-modal-content-wrapper {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* 左侧边栏样式 */
+.friends-sidebar {
+    width: 200px;
+    min-width: 200px;
+    background: #f8f9fa;
+    border-right: 2px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 5px;
+}
+
+.sidebar-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #495057;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: left;
+    position: relative;
+}
+
+.sidebar-menu-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-menu-item:hover {
+    background: #e9ecef;
+    color: #667eea;
+}
+
+.sidebar-menu-item.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.sidebar-menu-item.active:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.badge-count {
+    margin-left: auto;
+    background: #dc3545;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.sidebar-menu-item.active .badge-count {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 主内容区域 */
+.friends-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.friends-modal-overlay.show .friends-modal {
+    transform: scale(1);
+}
+
+.friends-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 2px solid #e9ecef;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 16px 16px 0 0;
+}
+
+.friends-modal-header h4 {
+    color: white;
+    margin: 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.friends-modal-header .btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.friends-modal-header .btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.friends-modal-body {
+    padding: 25px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.friends-modal-footer {
+    padding: 20px 25px;
+    border-top: 2px solid #e9ecef;
+    background: #f8f9fa;
+    border-radius: 0 0 16px 16px;
+}
+
+/* 加载和空状态 */
+.loading-state, .empty-state, .error-state, .empty-search-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.loading-state i.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 好友列表样式 */
+.friends-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.friend-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.friend-item.new-friend {
+    background: linear-gradient(135deg, #fff9e6 0%, #f8f9fa 100%);
+    border: 2px solid #ffc107;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+}
+
+.new-friend-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(255, 193, 7, 0.4);
+    z-index: 1;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 2px 6px rgba(255, 193, 7, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(255, 193, 7, 0.6);
+    }
+}
+
+.friend-since-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    color: #ff9800;
+    background: rgba(255, 193, 7, 0.1);
+    padding: 4px 8px;
+    border-radius: 8px;
+    margin-left: 8px;
+}
+
+.friend-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: #667eea;
+}
+
+.friend-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.friend-avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.online-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: #28a745;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.friend-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.friend-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.friend-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.friend-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.875rem;
+    color: #6c757d;
+    background: #e9ecef;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.friend-level i {
+    color: #ffc107;
+}
+
+.friend-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.friend-last-online {
+    font-size: 0.875rem;
+    color: #6c757d;
+    white-space: nowrap;
+}
+
+.friend-action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+}
+
+.btn-action.btn-chat {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.btn-action.btn-chat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.btn-action.btn-gift {
+    background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+}
+
+.btn-action.btn-gift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+.btn-action.btn-delete {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+}
+
+.btn-action.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+}
+
+/* 好友分页样式 */
+.friends-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* 搜索区域样式 */
+.search-section {
+    margin-bottom: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.search-box i {
+    color: #6c757d;
+    font-size: 18px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 1rem;
+    color: #333;
+}
+
+.search-box input::placeholder {
+    color: #adb5bd;
+}
+
+.btn-search {
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* 搜索结果样式 */
+.friends-search-results {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.users-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.user-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.user-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: #667eea;
+}
+
+.user-avatar {
+    flex-shrink: 0;
+}
+
+.user-avatar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-meta {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.user-college {
+    display: inline-block;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-friend {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-invited {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.btn-invite {
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-invite:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-invite:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #6c757d;
+}
+
+/* 申请列表样式 */
+.invitations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.invitation-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.invitation-item.removing {
+    opacity: 0;
+    transform: translateX(-100%);
+    max-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.invitation-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: #667eea;
+}
+
+.invitation-avatar {
+    flex-shrink: 0;
+}
+
+.invitation-avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.invitation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.invitation-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.invitation-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.invitation-college {
+    display: inline-block;
+}
+
+.invitation-message {
+    background: #e9ecef;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.invitation-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btn-accept, .btn-reject {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-accept {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+}
+
+.btn-accept:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.btn-reject {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+}
+
+.btn-reject:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .friends-modal {
+        width: 95%;
+        max-width: 95%;
+        min-width: 95%;
+        height: 85vh;
+        max-height: 85vh;
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .friends-modal {
+        width: 95%;
+        max-width: 95%;
+        min-width: 95%;
+        height: 90vh;
+        max-height: 90vh;
+        min-height: 500px;
+    }
+    
+    .friends-modal-content-wrapper {
+        flex-direction: column;
+    }
+    
+    .friends-sidebar {
+        width: 100%;
+        min-width: 100%;
+        border-right: none;
+        border-bottom: 2px solid #e9ecef;
+        max-height: 150px;
+    }
+    
+    .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px;
+    }
+    
+    .sidebar-menu-item {
+        white-space: nowrap;
+        min-width: 120px;
+    }
+    
+    .friend-item {
+        flex-wrap: wrap;
+    }
+    
+    .friend-actions {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .user-item {
+        flex-wrap: wrap;
+    }
+    
+    .user-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .invitation-item {
+        flex-wrap: wrap;
+    }
+    
+    .invitation-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* 错题集抽屉（保留旧样式以兼容） */
+.wrong-drawer {
+    position: fixed;
+    top: 100px;
+    right: 0;
+    width: 360px;
+    max-height: 75vh;
+    overflow-y: auto;
+    background: #fff;
+    border-left: 2px solid #dee2e6;
+    box-shadow: -4px 0 12px rgba(0,0,0,0.1);
+    z-index: 1100;
+    padding: 12px;
+}
+.wrong-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.wrong-list-item {
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    border-radius: 6px;
+    padding: 10px 10px 48px 10px; /* 预留底部按钮空间 */
+    margin-bottom: 8px;
+    position: relative;
+}
+.wrong-list-item .meta { color: #6c757d; font-size: 12px; margin-bottom: 6px; }
+.wrong-list-item .actions {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+}
+.wrong-list-item .actions .btn {
+    min-width: 96px;
+}
+/* 题目区域用于定位答题卡在外边缘 */
+#questionArea {
+    position: relative;
+}
+
+/* 结束后左侧解释面板 */
+.result-explain-panel {
+    position: absolute;
+    top: 0;
+    left: -650px; /* 加宽后稍向左移动，保持外边缘效果 */
+    width: 600px; /* 解释区加宽，提高可读性 */
+    max-height: 75vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 1050;
+}
+.result-explain-panel h5 {
+    margin-bottom: 8px;
+}
+.result-item {
+    border-bottom: 1px solid #eee;
+    padding: 8px 0;
+}
+.result-item .status {
+    font-weight: bold;
+}
+.result-item.correct .status { color: #28a745; }
+.result-item.incorrect .status { color: #dc3545; }
+
+
+
+
+/* ========== 游戏主菜单样式 ========== */
+
+/* 游戏主菜单容器 */
+#gameMainMenuMode {
+    height: 90vh;
+    /* min-height: 100vh; */
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 0;
+    margin: 0 auto;
+    background-image: var(--bg-image, url("../Utilities/gamebg.png"));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 85%;
+    max-width: 800px;
+    border-radius: 50px;
+}
+
+/* 确保内容在背景之上 */
+#gameMainMenuMode > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 底部导航栏需要特殊处理，覆盖通用样式，排除它不受 position: relative 影响 */
+#gameMainMenuMode > .game-main-menu-bottombar {
+    position: absolute !important;
+    z-index: 10;
+}
+
+/* 顶部状态栏也需要明确设置 */
+#gameMainMenuMode > .game-main-menu-topbar {
+    position: relative;
+    z-index: 1;
+}
+
+/* 顶部状态栏 */
+.game-main-menu-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(1, 133, 241, 0.5);
+    backdrop-filter: blur(25px);
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    flex-shrink: 0;
+}
+
+.game-resource-badge {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+/* 体力容器样式 */
+.stamina-container {
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+/* 购买体力按钮 */
+.btn-stamina-buy {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.btn-stamina-buy:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+}
+
+.btn-stamina-buy:active {
+    transform: scale(0.95);
+}
+
+.btn-stamina-buy i {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.btn-stamina-buy:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 恢复时间显示 */
+.stamina-recovery-time {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    padding-left: 8px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stamina-recovery-time span {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* 购买体力弹窗 */
+.buy-stamina-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.buy-stamina-modal-overlay.show {
+    opacity: 1;
+}
+
+.buy-stamina-modal {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F6FA 100%);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+}
+
+.buy-stamina-modal-overlay.show .buy-stamina-modal {
+    transform: scale(1) translateY(0);
+}
+
+.buy-stamina-modal-header {
+    background: linear-gradient(135deg, #4A6FF3 0%, #5C7FFF 100%);
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.buy-stamina-modal-header h5 {
+    margin: 0;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.buy-stamina-modal-header .btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+}
+
+
+
+.buy-stamina-modal-header .btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg) scale(1.1);
+}
+
+.buy-stamina-modal-body {
+    padding: 25px;
+}
+
+.buy-stamina-info {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.buy-stamina-info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+    padding: 15px;
+    background: #F5F6FA;
+    border-radius: 12px;
+}
+
+.buy-stamina-info-item img {
+    width: 32px;
+    height: 32px;
+}
+
+.buy-stamina-info-item span {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1C2D5A;
+}
+
+.buy-stamina-info-item .arrow {
+    font-size: 20px;
+    color: #4A6FF3;
+}
+
+.buy-stamina-price {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: linear-gradient(135deg, #FFF9C4 0%, #FFFDE7 100%);
+    border-radius: 12px;
+    border-left: 4px solid #FFC107;
+}
+
+.buy-stamina-price-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.buy-stamina-price-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1C2D5A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.buy-stamina-price-value img {
+    width: 24px;
+    height: 24px;
+}
+
+.buy-stamina-count {
+    text-align: center;
+    margin: 15px 0;
+    padding: 12px;
+    background: #E9ECF4;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.buy-stamina-count strong {
+    color: #4A6FF3;
+    font-weight: 700;
+}
+
+.buy-stamina-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.buy-stamina-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.buy-stamina-btn-primary {
+    background: linear-gradient(135deg, #4A6FF3 0%, #5C7FFF 100%);
+    color: white;
+}
+
+.buy-stamina-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74, 111, 243, 0.4);
+}
+
+.buy-stamina-btn-primary:active {
+    transform: translateY(0);
+}
+
+.buy-stamina-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.buy-stamina-btn-secondary {
+    background: #E9ECF4;
+    color: #1C2D5A;
+}
+
+.buy-stamina-btn-secondary:hover {
+    background: #D1D9E6;
+}
+
+.buy-stamina-warning {
+    text-align: center;
+    margin-top: 15px;
+    padding: 12px;
+    background: #FFF3CD;
+    border-radius: 8px;
+    color: #856404;
+    font-size: 13px;
+    border-left: 3px solid #FFC107;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .stamina-container {
+        flex-wrap: wrap;
+    }
+    
+    .stamina-recovery-time {
+        width: 100%;
+        margin-top: 5px;
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 5px;
+    }
+    
+    .buy-stamina-modal {
+        width: 95%;
+    }
+}
+
+/* 主要内容区域 */
+.game-main-menu-content {
+    position: relative;
+    display: flex;
+    flex: 1;
+    padding: 20px 10px;
+    gap: 15px;
+    overflow: hidden;
+    margin-bottom: 0;
+    padding-bottom: 80px; /* 为底部导航栏留出空间 */
+}
+
+/* 左侧活动栏 - 使用 UIverse 样式（详见 Aside-Bar.css） */
+.game-main-menu-leftbar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-self: flex-start;
+    flex-shrink: 0;
+}
+
+/* 中心关卡区域 */
+.game-main-menu-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 10px;
+    margin-right: 245px; /* 为右侧栏留出空间，确保居中 */
+    max-width: calc(100% - 445px); /* 减去左右两侧的宽度 */
+}
+
+/* 右侧活动栏 - 定位到右侧边 */
+.game-main-menu-rightbar {
+    position: absolute;
+    right: 15px;
+    top: 20px;
+    width: 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    z-index: 50;
+}
+
+/* 活动卡片和按钮样式已移至 Aside-Bar.css */
+
+/* 底部导航栏 - 固定在容器底部 */
+.game-main-menu-bottombar {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 20px !important;
+    padding-bottom: 15px !important;
+    margin: 0 !important;
+    margin-bottom: 0 !important;
+    background: rgba(206, 233, 6, 0.5) !important;
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom-left-radius: 50px !important;
+    border-bottom-right-radius: 50px !important;
+    border-bottom: none !important;
+    z-index: 10 !important;
+    flex-shrink: 0;
+}
+
+/* 只有主菜单模式使用大布局 */
+.game-container {
+    max-width: 800px;
+}
+
+#gameContent.game-main-menu-active ~ .game-container,
+#gameContent.game-main-menu-active .game-container,
+body:has(#gameContent.game-main-menu-active) .game-container {
+    padding: 0;
+}
+
+#gameMainMenuMode .game-container {
+    max-width: 1400px;
+    padding: 0;
+}
+
+.game-card {
+    padding: 30px;
+}
+
+#gameMainMenuMode .game-card {
+    padding: 0;
+}
+
+/* 游戏主菜单时，game-container也需要移除padding */
+#gameContent.game-main-menu-active ~ .game-container,
+.game-main-menu-active .game-container {
+    padding: 0;
+}
+
+/* 关卡挑战标题样式 */
+#gameMainMenuMode h4.text-white {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 15px !important;
+}
+
+/* 关卡垂直滑动容器样式 */
+.level-scroll-container-vertical {
+    width: 100%;
+    height: 595px; /* 3.5个关卡的高度：每个关卡约170px (图标110px + 文字35px + 间距15px + padding10px) * 3.5 ≈ 595px */
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    scroll-behavior: smooth;
+    padding: 20px;
+    /* 隐藏滚动条但保持功能 */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
+}
+
+.level-scroll-container-vertical::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.level-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.level-item-vertical {
+    width: 100%;
+    max-width: 200px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    cursor: pointer;
+}
+
+.level-item-vertical.fade-out {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+}
+
+.level-item-vertical.fade-in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.level-card-vertical {
+    text-align: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.level-btn-vertical {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.level-icon-vertical {
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.level-icon-vertical img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    transition: transform 0.3s ease;
+    pointer-events: none; /* 让点击事件由父元素处理 */
+}
+
+/* 鼠标悬停时放大图标 */
+.level-item-vertical:hover .level-icon-vertical img {
+    transform: scale(1.2);
+}
+
+.level-item-vertical:hover .level-icon-vertical {
+    transform: scale(1.1);
+}
+
+.level-name-vertical {
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.level-desc-vertical {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+
+/* 设置模态框样式 */
+#settingsAvatarPreview {
+    border: 3px solid #dee2e6;
+}
+
+#settingsAvatarPreview.frame-gold {
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+#settingsAvatarPreview.frame-silver {
+    border-color: #c0c0c0;
+    box-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+}
+
+#settingsAvatarPreview.frame-bronze {
+    border-color: #cd7f32;
+    box-shadow: 0 0 10px rgba(205, 127, 50, 0.5);
+}
+
+/* 排行榜样式 */
+.leaderboard-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #dee2e6;
+    transition: background-color 0.2s ease;
+}
+
+.leaderboard-item:hover {
+    background-color: #f8f9fa;
+}
+
+.leaderboard-rank {
+    width: 40px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.leaderboard-rank.top1 {
+    color: #ffd700;
+}
+
+.leaderboard-rank.top2 {
+    color: #c0c0c0;
+}
+
+.leaderboard-rank.top3 {
+    color: #cd7f32;
+}
+
+.leaderboard-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin: 0 15px;
+    object-fit: cover;
+}
+
+.leaderboard-info {
+    flex: 1;
+}
+
+.leaderboard-score {
+    font-size: 18px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* 关卡项样式 */
+.level-item {
+    transition: transform 0.2s ease;
+}
+
+.level-item:hover {
+    transform: translateY(-5px);
+}
+
+.level-item button {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+}
+
+.level-item button:hover:not(:disabled) {
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.level-item button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* 顶部导航栏样式 */
+#gameMainMenuHeader {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#gameMainMenuHeader * {
+    color: white !important;
+}
+
+#gameMainMenuHeader .game-user-icon {
+    border: 3px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#gameMainMenuHeader img.gold-coin-icon,
+#gameMainMenuHeader img.physical-stamina-icon {
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* 底部导航栏样式 */
+#gameBottomMenu {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#gameBottomMenu .btn {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+#gameBottomMenu .btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#gameBottomMenu #homeBtn {
+    font-weight: bold;
+    min-width: 100px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    #gameMainMenuHeader {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    #gameBottomMenu {
+        flex-wrap: wrap;
+    }
+    
+    #gameBottomMenu .btn {
+        flex: 1 1 calc(50% - 4px);
+        min-width: calc(50% - 4px);
+    }
+    
+    #gameBottomMenu #homeBtn {
+        flex: 1 1 100%;
+        margin-top: 8px;
+    }
+    
+    .level-item button {
+        min-width: 100px !important;
+    }
+}
+
+/* =============================================================================
+   UIverse 现代侧边栏样式 - 完全重新设计
+   ============================================================================= */
+
+/* From Uiverse.io by adamgiebl - 左侧栏卡片样式 */
+.game-main-menu-leftbar .card {
+  width: 200px;
+  min-height: 400px;
+  border-radius: 20px;
+  padding: 5px;
+  box-shadow: rgba(151, 65, 252, 0.2) 0 15px 30px -5px;
+  background-image: linear-gradient(144deg, #AF40FF, #5B42F3 50%, #00DDEB);
+  transition: all 0.3s ease;
+}
+
+.game-main-menu-leftbar .card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: rgba(151, 65, 252, 0.4) 0 20px 40px -5px;
+}
+
+.game-main-menu-leftbar .card__content {
+  background: rgb(5, 6, 45);
+  border-radius: 17px;
+  width: 100%;
+  height: 100%;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.game-main-menu-leftbar .game-activity-header {
+  background: linear-gradient(135deg, rgba(175, 64, 255, 0.3), rgba(91, 66, 243, 0.3));
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 10px;
+}
+
+.game-main-menu-leftbar .game-activity-header h6 {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.game-main-menu-leftbar .game-activity-card {
+  background: transparent;
+  border: none;
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* From Uiverse.io by augustin_4687 */ 
+/* 左侧活动栏按钮样式 */
+.game-main-menu-leftbar .game-activity-btn {
+  --stone-50: #fafaf9;
+  --stone-800: #292524;
+  --yellow-400: #AF40FF;
+  
+  /* 固定按钮尺寸 */
+  width: 200px;
+  height: 50px;
+  min-height: 50px;
+  max-height: 50px;
+
+  font-family: "Rubik", sans-serif;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  line-height: 1;
+  font-size: 0.95rem;
+  border-radius: 1rem;
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  color: var(--stone-50);
+  border: none;
+  background: transparent;
+}
+
+.game-main-menu-leftbar .game-activity-btn:active {
+  outline-color: var(--yellow-400);
+}
+
+.game-main-menu-leftbar .game-activity-btn:focus-visible {
+  outline-color: var(--yellow-400);
+  outline-style: dashed;
+}
+
+.game-main-menu-leftbar .game-activity-btn::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  height: 200%;
+  max-height: 100px;
+  aspect-ratio: 1;
+  margin: auto;
+  background: linear-gradient(135deg, #AF40FF, #eb0000);
+  clip-path: polygon(
+    100% 50%,
+    91.48% 56.57%,
+    97.55% 65.45%,
+    87.42% 69.07%,
+    90.45% 79.39%,
+    79.7% 79.7%,
+    79.39% 90.45%,
+    69.07% 87.42%,
+    65.45% 97.55%,
+    56.57% 91.48%,
+    50% 100%,
+    43.43% 91.48%,
+    34.55% 97.55%,
+    30.93% 87.42%,
+    20.61% 90.45%,
+    20.3% 79.7%,
+    9.55% 79.39%,
+    12.58% 69.07%,
+    2.45% 65.45%,
+    8.52% 56.57%,
+    0% 50%,
+    8.52% 43.43%,
+    2.45% 34.55%,
+    12.58% 30.93%,
+    9.55% 20.61%,
+    20.3% 20.3%,
+    20.61% 9.55%,
+    30.93% 12.58%,
+    34.55% 2.45%,
+    43.43% 8.52%,
+    50% 0%,
+    56.57% 8.52%,
+    65.45% 2.45%,
+    69.07% 12.58%,
+    79.39% 9.55%,
+    79.7% 20.3%,
+    90.45% 20.61%,
+    87.42% 30.93%,
+    97.55% 34.55%,
+    91.48% 43.43%
+  );
+  animation: star-rotate 4s linear infinite;
+  opacity: 0.4;
+}
+
+.game-main-menu-leftbar .game-activity-btn:hover::before {
+  opacity: 1;
+}
+
+.game-main-menu-leftbar .game-activity-btn > div {
+  padding: 2px;
+  border-radius: 1rem;
+  background-color: var(--yellow-400);
+  transform: translate(-4px, -4px);
+  transition: all 150ms ease;
+  box-shadow:
+    0.5px 0.5px 0 0 var(--yellow-400),
+    1px 1px 0 0 var(--yellow-400),
+    1.5px 1.5px 0 0 var(--yellow-400),
+    2px 2px 0 0 var(--yellow-400),
+    2.5px 2.5px 0 0 var(--yellow-400),
+    3px 3px 0 0 var(--yellow-400),
+    0 0 0 2px var(--stone-800),
+    0.5px 0.5px 0 2px var(--stone-800),
+    1px 1px 0 2px var(--stone-800),
+    1.5px 1.5px 0 2px var(--stone-800),
+    2px 2px 0 2px var(--stone-800),
+    2.5px 2.5px 0 2px var(--stone-800),
+    3px 3px 0 2px var(--stone-800),
+    3.5px 3.5px 0 2px var(--stone-800),
+    4px 4px 0 2px var(--stone-800),
+    0 0 0 4px var(--stone-50),
+    0.5px 0.5px 0 4px var(--stone-50),
+    1px 1px 0 4px var(--stone-50),
+    1.5px 1.5px 0 4px var(--stone-50),
+    2px 2px 0 4px var(--stone-50),
+    2.5px 2.5px 0 4px var(--stone-50),
+    3px 3px 0 4px var(--stone-50),
+    3.5px 3.5px 0 4px var(--stone-50),
+    4px 4px 0 4px var(--stone-50);
+}
+
+.game-main-menu-leftbar .game-activity-btn:hover > div {
+  transform: translate(0, 0);
+  box-shadow:
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50);
+}
+
+.game-main-menu-leftbar .game-activity-btn > div > div {
+  position: relative;
+  pointer-events: none;
+  border-radius: calc(1rem - 2px);
+  background-color: var(--stone-800);
+}
+
+.game-main-menu-leftbar .game-activity-btn > div > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  opacity: 0.1;
+  background-image: radial-gradient(
+      rgb(255 255 255 / 80%) 20%,
+      transparent 20%
+    ),
+    radial-gradient(rgb(255 255 255 / 100%) 20%, transparent 20%);
+  background-position:
+    0 0,
+    4px 4px;
+  background-size: 8px 8px;
+  mix-blend-mode: hard-light;
+  box-shadow: inset 0 0 0 1px var(--stone-800);
+  animation: dots 0.4s infinite linear;
+  transition: opacity 150ms ease;
+}
+
+.game-main-menu-leftbar .game-activity-btn > div > div:hover::before {
+  opacity: 1;
+}
+
+.game-main-menu-leftbar .game-activity-btn > div > div > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  gap: 0.25rem;
+  filter: drop-shadow(0 -1px 0 var(--stone-800));
+}
+
+.game-main-menu-leftbar .game-activity-btn > div > div > div:hover {
+  filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.1));
+}
+
+.game-main-menu-leftbar .game-activity-btn > div > div > div:active {
+  transform: translateY(2px);
+}
+
+/* 右侧栏卡片样式 - UIverse风格 */
+.game-main-menu-rightbar .game-activity-body {
+  padding: 20px 15px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+
+/* From Uiverse.io - 右侧栏按钮样式（与左侧一致）*/
+.game-main-menu-rightbar .game-activity-btn {
+  --stone-50: #fafaf9;
+  --stone-800: #292524;
+  --yellow-400: #FF6B6B;
+  
+  /* 固定按钮尺寸 */
+  width: 200px;
+  height: 50px;
+  min-height: 50px;
+  max-height: 50px;
+
+  font-family: "Rubik", sans-serif;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  line-height: 1;
+  font-size: 0.95rem;
+  border-radius: 1rem;
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  color: var(--stone-50);
+  border: none;
+  background: transparent;
+  margin: 0;
+}
+
+.game-main-menu-rightbar .game-activity-btn:active {
+  outline-color: var(--yellow-400);
+}
+
+.game-main-menu-rightbar .game-activity-btn:focus-visible {
+  outline-color: var(--yellow-400);
+  outline-style: dashed;
+}
+
+.game-main-menu-rightbar .game-activity-btn::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  height: 200%;
+  max-height: 100px;
+  aspect-ratio: 1;
+  margin: auto;
+  background: linear-gradient(135deg, #b40505, #FFA500);
+  clip-path: polygon(
+    100% 50%,
+    91.48% 56.57%,
+    97.55% 65.45%,
+    87.42% 69.07%,
+    90.45% 79.39%,
+    79.7% 79.7%,
+    79.39% 90.45%,
+    69.07% 87.42%,
+    65.45% 97.55%,
+    56.57% 91.48%,
+    50% 100%,
+    43.43% 91.48%,
+    34.55% 97.55%,
+    30.93% 87.42%,
+    20.61% 90.45%,
+    20.3% 79.7%,
+    9.55% 79.39%,
+    12.58% 69.07%,
+    2.45% 65.45%,
+    8.52% 56.57%,
+    0% 50%,
+    8.52% 43.43%,
+    2.45% 34.55%,
+    12.58% 30.93%,
+    9.55% 20.61%,
+    20.3% 20.3%,
+    20.61% 9.55%,
+    30.93% 12.58%,
+    34.55% 2.45%,
+    43.43% 8.52%,
+    50% 0%,
+    56.57% 8.52%,
+    65.45% 2.45%,
+    69.07% 12.58%,
+    79.39% 9.55%,
+    79.7% 20.3%,
+    90.45% 20.61%,
+    87.42% 30.93%,
+    97.55% 34.55%,
+    91.48% 43.43%
+  );
+  animation: star-rotate 4s linear infinite;
+  opacity: 0.4;
+}
+
+.game-main-menu-rightbar .game-activity-btn:hover::before {
+  opacity: 1;
+}
+
+.game-main-menu-rightbar .game-activity-btn > div {
+  padding: 2px;
+  border-radius: 1rem;
+  background-color: var(--yellow-400);
+  transform: translate(-4px, -4px);
+  transition: all 150ms ease;
+  box-shadow:
+    0.5px 0.5px 0 0 var(--yellow-400),
+    1px 1px 0 0 var(--yellow-400),
+    1.5px 1.5px 0 0 var(--yellow-400),
+    2px 2px 0 0 var(--yellow-400),
+    2.5px 2.5px 0 0 var(--yellow-400),
+    3px 3px 0 0 var(--yellow-400),
+    0 0 0 2px var(--stone-800),
+    0.5px 0.5px 0 2px var(--stone-800),
+    1px 1px 0 2px var(--stone-800),
+    1.5px 1.5px 0 2px var(--stone-800),
+    2px 2px 0 2px var(--stone-800),
+    2.5px 2.5px 0 2px var(--stone-800),
+    3px 3px 0 2px var(--stone-800),
+    3.5px 3.5px 0 2px var(--stone-800),
+    4px 4px 0 2px var(--stone-800),
+    0 0 0 4px var(--stone-50),
+    0.5px 0.5px 0 4px var(--stone-50),
+    1px 1px 0 4px var(--stone-50),
+    1.5px 1.5px 0 4px var(--stone-50),
+    2px 2px 0 4px var(--stone-50),
+    2.5px 2.5px 0 4px var(--stone-50),
+    3px 3px 0 4px var(--stone-50),
+    3.5px 3.5px 0 4px var(--stone-50),
+    4px 4px 0 4px var(--stone-50);
+}
+
+.game-main-menu-rightbar .game-activity-btn:hover > div {
+  transform: translate(0, 0);
+  box-shadow:
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 0 var(--yellow-400),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 2px var(--stone-800),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50),
+    0 0 0 4px var(--stone-50);
+}
+
+.game-main-menu-rightbar .game-activity-btn > div > div {
+  position: relative;
+  pointer-events: none;
+  border-radius: calc(1rem - 2px);
+  background-color: var(--stone-800);
+}
+
+.game-main-menu-rightbar .game-activity-btn > div > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  opacity: 0.1;
+  background-image: radial-gradient(
+      rgb(255 255 255 / 80%) 20%,
+      transparent 20%
+    ),
+    radial-gradient(rgb(255 255 255 / 100%) 20%, transparent 20%);
+  background-position:
+    0 0,
+    4px 4px;
+  background-size: 8px 8px;
+  mix-blend-mode: hard-light;
+  box-shadow: inset 0 0 0 1px var(--stone-800);
+  animation: dots 0.4s infinite linear;
+  transition: opacity 150ms ease;
+}
+
+.game-main-menu-rightbar .game-activity-btn > div > div:hover::before {
+  opacity: 1;
+}
+
+.game-main-menu-rightbar .game-activity-btn > div > div > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  gap: 0.25rem;
+  filter: drop-shadow(0 -1px 0 var(--stone-800));
+}
+
+.game-main-menu-rightbar .game-activity-btn > div > div > div:hover {
+  filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.1));
+}
+
+.game-main-menu-rightbar .game-activity-btn > div > div > div:active {
+  transform: translateY(2px);
+}
+
+/* 动画定义 */
+@keyframes star-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dots {
+  0% {
+    background-position:
+      0 0,
+      4px 4px;
+  }
+  100% {
+    background-position:
+      8px 0,
+      12px 4px;
+  }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .game-main-menu-leftbar .game-activity-btn:active,
+  .game-main-menu-leftbar .game-activity-btn:focus-visible,
+  .game-main-menu-rightbar .game-activity-btn:active,
+  .game-main-menu-rightbar .game-activity-btn:focus-visible {
+    outline-color: var(--yellow-400);
+  }
+}

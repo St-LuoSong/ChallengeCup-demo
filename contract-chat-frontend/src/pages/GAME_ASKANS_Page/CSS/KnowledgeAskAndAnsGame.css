@@ -1,0 +1,1355 @@
+/* =============================================================================
+   知识问答页面样式
+   ============================================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-image: url("../Utilities/quan.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.knowledge-page {
+    background: radial-gradient(circle at top, rgba(26, 44, 82, 0.95), rgba(8, 17, 36, 0.98));
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    color: #ffffff;
+    position: relative;
+}
+
+.knowledge-wrapper {
+    position: relative;
+    z-index: 1;
+    height: calc(100vh - 40px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    overflow-x: visible; /* 允许横向溢出，以便答题卡显示 */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 隐藏滚动条但保持滚动功能 */
+.knowledge-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.knowledge-wrapper::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.knowledge-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 10px;
+}
+
+.knowledge-wrapper::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.7);
+}
+
+.knowledge-hero {
+    background: linear-gradient(135deg, rgba(62, 99, 221, 0.95), rgba(29, 78, 216, 0.9));
+    border-radius: 24px;
+    padding: 2.5rem;
+    backdrop-filter: blur(12px);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* 覆盖 knowledge-hero 中的 text-muted 颜色 */
+.knowledge-hero .text-muted {
+    color: #ffffff !important;
+}
+
+.knowledge-title {
+    font-size: 2.5rem;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.knowledge-hero .knowledge-start-btn {
+    padding: 0.85rem 2.5rem;
+    border-radius: 999px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #4A6FF3 0%, #5C7FFF 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(74, 111, 243, 0.4);
+}
+
+.knowledge-hero .knowledge-start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 111, 243, 0.5);
+}
+
+.knowledge-hero .knowledge-history-btn {
+    border-radius: 999px;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.knowledge-hero .knowledge-history-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 1);
+}
+
+.daily-progress-card {
+    background: rgba(15, 23, 42, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    padding: 1.75rem;
+    color: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 覆盖 daily-progress-card 中的 text-muted 颜色 */
+.daily-progress-card .text-muted {
+    color: #ffffff !important;
+}
+
+.daily-progress-card .daily-icon {
+    height: 64px;
+    width: 64px;
+    border-radius: 16px;
+    background: rgba(28, 55, 98, 0.3);
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+    color: #93c5fd;
+    border: 2px solid rgba(147, 197, 253, 0.5);
+}
+
+.knowledge-history {
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    padding: 1.5rem;
+    color: #ffffff;
+}
+
+.knowledge-main-card-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    z-index: 1;
+}
+
+.knowledge-main-card {
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 24px;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    padding: 2.25rem;
+    backdrop-filter: blur(14px);
+    color: #ffffff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    height: calc(100vh - 200px);
+    min-height: 600px;
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.knowledge-question-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+    overflow: hidden;
+    min-width: 0;
+    position: relative;
+}
+
+/* 答题卡侧边切换按钮 */
+.answer-card-toggle-btn {
+    position: absolute;
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px 0 0 12px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-right: none;
+    color: white;
+    display: block;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1001;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
+    font-size: 18px;
+}
+
+#answerCardColumn .answer-card-toggle-btn {
+    left: -50px;
+}
+
+.answer-card-toggle-btn:hover {
+    background: linear-gradient(135deg, rgba(118, 75, 162, 0.95) 0%, rgba(102, 126, 234, 0.95) 100%);
+    transform: translateY(-50%) translateX(4px);
+    box-shadow: -6px 0 16px rgba(0, 0, 0, 0.3);
+}
+
+.answer-card-toggle-btn.active {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.95) 0%, rgba(37, 99, 235, 0.95) 100%);
+}
+
+.answer-card-toggle-btn i {
+    transition: transform 0.3s ease;
+}
+
+.answer-card-toggle-btn:hover i {
+    transform: scale(1.2);
+}
+
+#answerCardColumn {
+    position: relative;
+}
+
+.knowledge-answer-card {
+    width: 100%;
+    background: rgba(30, 41, 59, 0.95);
+    border-radius: 18px;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    padding: 0.875rem;
+    position: relative;
+    height: calc(100vh - 200px);
+    min-height: 600px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 隐藏答题卡滚动条 */
+.knowledge-answer-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.knowledge-answer-card::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.knowledge-answer-card::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.4);
+    border-radius: 10px;
+}
+
+.answer-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.answer-card-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    justify-items: center;
+    justify-content: start;
+}
+
+.answer-card-grid .answer-square {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 38px;
+    min-width: 32px;
+    height: auto;
+    min-height: 32px;
+    border-radius: 8px;
+    background: rgba(51, 65, 85, 0.8);
+    color: #ffffff;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    text-align: center;
+    line-height: 1;
+    padding: 0;
+}
+
+.answer-card-grid .answer-square:hover {
+    border-color: #60a5fa;
+    transform: scale(1.1);
+}
+
+.answer-card-grid .answer-square.selected {
+    background: rgba(59, 130, 246, 0.5);
+    border-color: #60a5fa;
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+}
+
+.answer-card-grid .answer-square.correct {
+    background: #10b981;
+    border-color: #34d399;
+    color: #ffffff;
+}
+
+.answer-card-grid .answer-square.incorrect {
+    background: #ef4444;
+    border-color: #f87171;
+    color: #ffffff;
+}
+
+.answer-card-grid .answer-square.blank {
+    background: rgba(51, 65, 85, 0.8);
+    color: #94a3b8;
+}
+
+.knowledge-question-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 1rem;
+}
+
+.knowledge-question-area .question-card {
+    background: rgba(30, 41, 59, 0.9);
+    border-radius: 18px;
+    padding: 2rem;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    margin-bottom: 1.75rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    height: 150px;
+    min-height: 150px;
+    max-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.knowledge-question-area .question-card h4 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.knowledge-question-area .question-card .badge {
+    background: rgba(59, 130, 246, 0.3);
+    color: #93c5fd;
+    border: 1px solid rgba(147, 197, 253, 0.5);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.options-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    height: 320px;
+    min-height: 320px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* 隐藏选项区域的滚动条 */
+.options-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.options-area::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.options-area::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.4);
+    border-radius: 10px;
+}
+
+.knowledge-question-area .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    border: 2px solid rgba(148, 163, 184, 0.4);
+    background: rgba(30, 41, 59, 0.9);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    height: 70px;
+    min-height: 70px;
+    max-height: 70px;
+    display: flex;
+    align-items: center;
+    word-wrap: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.knowledge-question-area .option-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.5);
+    background: rgba(59, 130, 246, 0.3);
+    border-color: rgba(96, 165, 250, 0.6);
+}
+
+.knowledge-question-area .option-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.knowledge-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.knowledge-actions::-webkit-scrollbar {
+    height: 4px;
+}
+
+.knowledge-actions::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.knowledge-actions::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.4);
+    border-radius: 10px;
+}
+
+.knowledge-actions .btn {
+    border-radius: 12px;
+    min-width: 100px;
+    max-width: 140px;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+
+.knowledge-side-card {
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 22px;
+    padding: 1.85rem;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* =============================================================================
+   学习统计与激励卡片样式
+   ============================================================================= */
+
+.knowledge-stats-card {
+    background: linear-gradient(135deg, rgba(62, 99, 221, 0.9), rgba(29, 78, 216, 0.85));
+    border-radius: 24px;
+    padding: 2rem;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    color: #ffffff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stats-item {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.stats-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.stats-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.stats-content {
+    flex: 1;
+}
+
+.stats-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stats-value {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.stats-desc {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.motivational-quote {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    border-left: 4px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+}
+
+.motivational-quote .bi-quote {
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.3);
+    font-style: italic;
+}
+
+.quote-text {
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-style: italic;
+    margin: 0;
+    padding-left: 2rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.knowledge-side-card h5 {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.knowledge-side-card .text-muted {
+    color: #cbd5e1 !important;
+}
+
+.knowledge-tips li {
+    padding: 0.45rem 0;
+    color: #e2e8f0;
+}
+
+.knowledge-history .history-list {
+    max-height: 240px;
+    overflow-y: auto;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 1rem;
+    color: #ffffff;
+}
+
+.knowledge-history .history-list table {
+    color: #ffffff !important;
+    width: 100%;
+}
+
+.knowledge-history .history-list table th {
+    color: #ffffff !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+    background: rgba(15, 23, 42, 0.8) !important;
+    padding: 0.75rem;
+    font-weight: 600;
+}
+
+.knowledge-history .history-list table td {
+    color: #ffffff !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+    padding: 0.75rem;
+    background: rgba(30, 41, 59, 0.4) !important;
+}
+
+.knowledge-history .history-list table tbody tr:hover td {
+    background: rgba(59, 130, 246, 0.2) !important;
+}
+
+.knowledge-history .history-list table button {
+    color: #ffffff !important;
+}
+
+.result-explain-panel {
+    background: rgba(30, 41, 59, 0.9);
+    border-radius: 20px;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    padding: 1.75rem;
+    margin-top: 2rem;
+    color: #ffffff;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.result-explain-panel h5 {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.result-item {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 1rem 0;
+    color: #e2e8f0;
+}
+
+.result-item .status {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.result-item.correct .status {
+    color: #10b981;
+}
+
+.result-item.incorrect .status {
+    color: #ef4444;
+}
+
+.knowledge-result {
+    background: rgba(30, 41, 59, 0.9) !important;
+    border-radius: 20px;
+    padding: 2.2rem 2.5rem;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    color: #ffffff;
+}
+
+.knowledge-result-header h3 {
+    font-size: 2rem;
+    color: #ffffff;
+}
+
+.knowledge-result-body h4,
+.knowledge-result-body h5 {
+    color: #ffffff;
+}
+
+.knowledge-result-body .text-muted {
+    color: #cbd5e1 !important;
+}
+
+.knowledge-question-area {
+    display: none;
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+}
+
+.knowledge-question-area.active {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.knowledge-hero.hero-hidden {
+    display: none;
+}
+
+/* =============================================================================
+   返回主页按钮样式
+   ============================================================================= */
+
+.back-btn-container {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    z-index: 2000;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back-home-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4),
+                0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.back-home-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.back-home-btn:hover::before {
+    left: 100%;
+}
+
+.back-home-btn:hover {
+    background: linear-gradient(135deg, rgba(118, 75, 162, 0.95) 0%, rgba(102, 126, 234, 0.95) 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5),
+                0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.back-home-btn:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.back-home-btn i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.back-home-btn:hover i {
+    transform: translateX(-3px) scale(1.1);
+}
+
+.back-btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+/* =============================================================================
+   错题收集弹窗样式（参考游戏主菜单）
+   ============================================================================= */
+
+.wrong-questions-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.wrong-questions-modal-overlay.show {
+    opacity: 1;
+}
+
+.wrong-questions-modal {
+    background: #fff;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.wrong-questions-modal-overlay.show .wrong-questions-modal {
+    transform: scale(1);
+}
+
+.wrong-questions-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 2px solid #e9ecef;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+
+.wrong-questions-modal-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wrong-questions-modal-header h4 {
+    color: white;
+    margin: 0;
+    font-weight: 600;
+}
+
+.wrong-questions-modal-header .btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.wrong-questions-modal-header .btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.wrong-questions-modal-body {
+    padding: 25px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.wrong-questions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.wrong-question-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.wrong-question-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: #667eea;
+}
+
+.wrong-question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.wrong-question-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.wrong-question-date {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.wrong-question-title {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.wrong-question-text {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.wrong-question-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.answer-item {
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.answer-item.correct-answer {
+    background: #d4edda;
+    border-left: 4px solid #28a745;
+}
+
+.answer-item.user-answer {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+}
+
+.answer-label {
+    font-weight: 600;
+    color: #333;
+    min-width: 80px;
+}
+
+.answer-text {
+    color: #555;
+    flex: 1;
+}
+
+.wrong-question-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-state i {
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* =============================================================================
+   错题弹窗分页样式
+   ============================================================================= */
+
+.wrong-questions-modal-footer {
+    padding: 20px 25px;
+    border-top: 2px solid #e9ecef;
+    background: #f8f9fa;
+    border-radius: 0 0 15px 15px;
+}
+
+.wrong-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #495057;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.pagination-btn:hover:not(.active):not(:disabled) {
+    background: #e9ecef;
+    border-color: #667eea;
+    color: #667eea;
+    transform: translateY(-2px);
+}
+
+.pagination-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #667eea;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+    padding: 0 8px;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+/* =============================================================================
+   挑战总结弹窗样式
+   ============================================================================= */
+
+.game-summary-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.game-summary-modal-overlay.show {
+    opacity: 1;
+}
+
+.game-summary-modal {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.95) 100%);
+    border-radius: 24px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    border: 2px solid rgba(148, 163, 184, 0.3);
+    overflow: hidden;
+}
+
+.game-summary-modal-overlay.show .game-summary-modal {
+    transform: scale(1);
+}
+
+.game-summary-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    background: linear-gradient(135deg, rgba(62, 99, 221, 0.9), rgba(29, 78, 216, 0.85));
+    color: white;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.game-summary-modal-header h3 {
+    color: white;
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.game-summary-modal-header .btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.game-summary-modal-header .btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.game-summary-modal-body {
+    padding: 40px 30px;
+    color: #ffffff;
+}
+
+.summary-result-icon {
+    margin-bottom: 2rem;
+}
+
+.result-icon-large {
+    font-size: 5rem;
+    line-height: 1;
+    display: inline-block;
+    animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.summary-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.summary-message {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border-left: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.summary-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.summary-actions {
+    margin-top: 2rem;
+}
+
+.summary-actions .btn {
+    min-width: 160px;
+    padding: 0.875rem 1.5rem;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.summary-actions .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .knowledge-question-layout {
+        flex-direction: column;
+        margin-left: 0 !important;
+    }
+
+    .knowledge-answer-card {
+        width: 100%;
+        position: static;
+        max-height: 200px;
+        height: auto;
+        z-index: 1000;
+    }
+    
+    .knowledge-main-card-wrapper .answer-card-toggle-btn {
+        right: auto;
+        left: 10px;
+    }
+
+    .knowledge-main-card {
+        max-height: 90vh;
+    }
+
+    .knowledge-stats-card {
+        padding: 1.5rem;
+    }
+
+    .stats-item {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .stats-icon {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+        font-size: 1.5rem;
+    }
+
+    .stats-value {
+        font-size: 1.5rem;
+    }
+
+    .answer-card-toggle-btn {
+        left: -40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .summary-stats {
+        gap: 2rem;
+        padding: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .back-btn-container {
+        top: 15px;
+        left: 15px;
+    }
+    
+    .back-home-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+        gap: 8px;
+    }
+    
+    .back-home-btn i {
+        font-size: 16px;
+    }
+    
+    .back-btn-text {
+        display: none;
+    }
+    
+    .back-home-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .knowledge-actions {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .knowledge-actions .btn {
+        min-width: 90px;
+        font-size: 0.875rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-btn-container {
+        top: 10px;
+        left: 10px;
+    }
+    
+    .back-home-btn {
+        width: 40px;
+        height: 40px;
+    }
+}

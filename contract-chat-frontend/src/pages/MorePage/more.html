@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更多功能 - AI Chat</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义 CSS -->
+    <link rel="icon" href="/src/pages/MainPage/Utilities/Images/more.png" type="image/png">
+    <link href="/src/pages/MorePage/Css/more.css" rel="stylesheet">
+    <link href="/src/pages/common/navbar.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 返回按钮 -->
+    <div class="back-btn">
+        <a href="/" class="btn btn-outline-light">
+            <i class="fas fa-arrow-left"></i> 返回主页
+        </a>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">加载中...</span>
+        </div>
+    </div>
+
+    <!-- 错误提示容器 -->
+    <div id="alert-container" class="alert-container"></div>
+
+    <div class="container-fluid">
+        <div class="more-container">
+            <!-- 页面标题 -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-cog"></i> 更多功能
+                </h1>
+                <p class="page-subtitle">探索更多实用功能，提升您的使用体验</p>
+            </div>
+            
+            <!-- 用户统计卡片（快速概览） -->
+            <div id="stats-quick-view" class="stats-quick-view">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-chat-count">-</div>
+                        <div class="stat-label">对话记录</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-favorite-count">-</div>
+                        <div class="stat-label">收藏数量</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-gold-count">-</div>
+                        <div class="stat-label">当前金币</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="stat-checkin-days">-</div>
+                        <div class="stat-label">连续签到</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 功能网格 -->
+            <div class="section-title">
+                <h2><i class="fas fa-th-large"></i> 功能中心</h2>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card" data-feature="stats">
+                    <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="feature-title">数据统计</div>
+                    <div class="feature-description">
+                        查看您的对话统计、使用频率和学习进度，了解您的使用习惯
+                    </div>
+                    <button class="btn btn-primary feature-btn" onclick="MorePage.showStats()">
+                        <i class="fas fa-eye"></i> 查看统计
+                    </button>
+                </div>
+                
+                <div class="feature-card" data-feature="settings">
+                    <div class="feature-icon"><i class="fas fa-cog"></i></div>
+                    <div class="feature-title">个性化设置</div>
+                    <div class="feature-description">
+                        自定义界面主题、字体大小和对话偏好，打造专属体验
+                    </div>
+                    <button class="btn btn-primary feature-btn" onclick="MorePage.showSettings()">
+                        <i class="fas fa-sliders-h"></i> 打开设置
+                    </button>
+                </div>
+                
+                <div class="feature-card" data-feature="library">
+                    <div class="feature-icon"><i class="fas fa-book"></i></div>
+                    <div class="feature-title">法律资料库</div>
+                    <div class="feature-description">
+                        浏览常用法律条文、案例分析和法律知识，提升法律素养
+                    </div>
+                    <button class="btn btn-primary feature-btn" onclick="MorePage.showLibrary()">
+                        <i class="fas fa-search"></i> 进入资料库
+                    </button>
+                </div>
+                
+                <div class="feature-card" data-feature="learning">
+                    <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="feature-title">学习计划</div>
+                    <div class="feature-description">
+                        制定个人法律学习计划，跟踪学习进度，系统化学习
+                    </div>
+                    <button class="btn btn-primary feature-btn" onclick="MorePage.showLearningPlan()">
+                        <i class="fas fa-tasks"></i> 制定计划
+                    </button>
+                </div>
+                
+                <div class="feature-card" data-feature="consultation">
+                    <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="feature-title">专家咨询</div>
+                    <div class="feature-description">
+                        预约专业律师进行一对一法律咨询，获得专业指导
+                    </div>
+                    <button class="btn btn-primary feature-btn" onclick="MorePage.showConsultation()">
+                        <i class="fas fa-calendar-alt"></i> 预约咨询
+                    </button>
+                </div>
+                
+                <div class="feature-card" data-feature="app">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="feature-title">移动应用</div>
+                    <div class="feature-description">
+                        下载手机APP，随时随地进行法律咨询，便捷高效
+                    </div>
+                    <button class="btn btn-primary feature-btn" onclick="MorePage.showApp()">
+                        <i class="fas fa-download"></i> 下载APP
+                    </button>
+                </div>
+
+                <div class="feature-card" data-feature="changelog">
+                    <div class="feature-icon"><i class="fas fa-history"></i></div>
+                    <div class="feature-title">更新日志</div>
+                    <div class="feature-description">
+                        查看项目最新更新内容、功能改进和问题修复记录
+                    </div>
+                    <button class="btn btn-primary feature-btn" onclick="MorePage.showChangelog()">
+                        <i class="fas fa-list"></i> 查看日志
+                    </button>
+                </div>
+
+                <div class="feature-card" data-feature="usercenter">
+                    <div class="feature-icon"><i class="fas fa-user-circle"></i></div>
+                    <div class="feature-title">个人中心</div>
+                    <div class="feature-description">
+                        管理个人信息、查看账户设置、管理收藏和分享链接
+                    </div>
+                    <button class="btn btn-primary feature-btn" onclick="MorePage.goToUserCenter()">
+                        <i class="fas fa-user"></i> 进入中心
+                    </button>
+                </div>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="section-title">
+                <h2><i class="fas fa-bolt"></i> 快捷操作</h2>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-action-btn" onclick="MorePage.goToChat()">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>开始对话</span>
+                </button>
+                <button class="quick-action-btn" onclick="MorePage.goToGame()">
+                    <i class="fas fa-gamepad"></i>
+                    <span>法律游戏</span>
+                </button>
+                <button class="quick-action-btn" onclick="MorePage.goToHistory()">
+                    <i class="fas fa-history"></i>
+                    <span>历史记录</span>
+                </button>
+                <button class="quick-action-btn" onclick="MorePage.goToFavorites()">
+                    <i class="fas fa-heart"></i>
+                    <span>我的收藏</span>
+                </button>
+            </div>
+            
+            <!-- 关于我们 -->
+            <div class="about-section">
+                <h2><i class="fas fa-info-circle"></i> 关于我们</h2>
+                <p class="lead">
+                    我们致力于为用户提供专业、便捷的AI法律咨询服务，
+                    通过先进的人工智能技术，让法律知识更加普及和易懂。
+                </p>
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="about-item">
+                            <h5><i class="fas fa-bullseye"></i> 我们的使命</h5>
+                            <p>让每个人都能轻松获得法律帮助</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="about-item">
+                            <h5><i class="fas fa-eye"></i> 我们的愿景</h5>
+                            <p>成为最受信赖的AI法律服务平台</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="about-item">
+                            <h5><i class="fas fa-lightbulb"></i> 我们的价值</h5>
+                            <p>专业、准确、便民、创新</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 联系信息 -->
+            <div class="contact-info">
+                <h4><i class="fas fa-phone"></i> 联系我们</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><i class="fas fa-phone-alt"></i> <strong>客服热线：</strong> 400-123-4567</p>
+                        <p><i class="fas fa-envelope"></i> <strong>邮箱：</strong> support@legalai.com</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><i class="fas fa-clock"></i> <strong>工作时间：</strong> 周一至周五 9:00-18:00</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>地址：</strong> 河南省开封市明伦街85号</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 数据统计模态框 -->
+    <div class="modal fade" id="statsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-chart-bar"></i> 数据统计</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="statsModalBody">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">加载中...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 更新日志模态框 -->
+    <div class="modal fade" id="changelogModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-history"></i> 更新日志</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="changelogModalBody">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">加载中...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- API 客户端 -->
+    <script src="/src/assets/Js/api-client.js"></script>
+    <!-- MorePage JS -->
+    <script src="/src/pages/MorePage/Js/more.js"></script>
+    <script src="/src/pages/common/navbar.js"></script>
+</body>
+</html>

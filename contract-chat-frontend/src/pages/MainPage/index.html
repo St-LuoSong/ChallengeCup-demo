@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chat - Demo</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Markdown渲染库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- 代码高亮库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+    <!-- 代码高亮库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- 自定义 CSS -->
+    <link href="/src/pages/MainPage/Css/LeftSectionCSS/1.css" rel="stylesheet">
+    <link href="/src/pages/MainPage/Css/test_center/text.css" rel="stylesheet">
+    <link href="/src/pages/MainPage/Css/Main/main.css" rel="stylesheet">
+    <link href="/src/pages/MainPage/Css/enhanced-ui.css" rel="stylesheet">
+    <link href="/src/pages/MainPage/Css/code-block-enhancement.css" rel="stylesheet">
+    <link rel="icon" href="/src/assets/Imgs/Index.png" type="image/png">
+    <link href="/src/pages/common/navbar.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="d-flex">
+        <!-- 左侧菜单 -->
+        <div class="sidebar d-flex flex-column">
+            <div class="sidebar-header">
+                <img class="sidebar-header-img" src="/src/assets/Imgs/logo-removebg-preview.png" alt="河南大学">
+            </div>
+            <div class="menu-item active">
+                <a href="#" class="new-conversation-btn">
+                    <img src="/src/pages/MainPage/Utilities/Images/newtalk.png" style="width: 20px; height: 20px;">
+                    <span>新对话</span>
+                </a>
+            </div>
+            <div class="menu-item history-toggle" style="font-weight: 600;">
+                <img src="/src/pages/MainPage/Utilities/Images/history.png" style="width: 20px; height: 20px;">
+                <span>历史对话</span>
+            </div>
+            <!-- 历史对话列表容器 -->
+            <div class="history-list" style="display: none; max-height: 300px; overflow-y: auto; font-weight: 600;">
+                <!-- 历史对话项将通过JS动态添加 -->
+            </div>
+            <div class="menu-item game-toggle" style="font-weight: 600;">
+                <img src="/src/pages/MainPage/Utilities/Images/games.png" style="width: 20px; height: 20px;">
+                <span>法律科普小游戏</span>
+            </div>
+            <!-- 游戏列表容器 -->
+            <div class="game-list" style="display: none; max-height: 300px; overflow-y: auto;">
+                <div class="game-item">
+                    <a href="/game1">
+                        <img src="/src/pages/MainPage/Utilities/Images/game_item.png" style="width: 20px; height: 20px;">
+                        Justice Go!
+                    </a>
+                </div>
+                <div class="game-item">
+                    <a href="#" onclick="alert('更多游戏正在开发中...')">
+                        <img src="/src/pages/MainPage/Utilities/Images/game_item.png" style="width: 20px; height: 20px;">
+                        更多游戏敬请期待
+                    </a>
+                </div>
+            </div>
+            <div class="menu-item">
+                <a href="/favorite" class="favorite-btn">
+                    <img src="/src/pages/MainPage/Utilities/Images/favorite.png" style="width: 20px; height: 20px;">
+                    <span>收藏</span>
+                </a>
+            </div>
+            <div class="menu-item">
+                <a href="/more" class="more-btn">
+                    <img src="/src/pages/MainPage/Utilities/Images/more.png" style="width: 20px; height: 20px;">
+                    <span>更多</span>
+                </a>
+            </div>
+            <div class="menu-item">
+                <a href="/help" class="help-btn">
+                    <img src="/src/pages/MainPage/Utilities/Images/help.png" style="width: 20px; height: 20px;">
+                    <span>帮助</span>
+                </a>
+            </div>
+            <div class="mt-auto p-3">
+                <div class="about-us-btn" style="font-size: 14px; text-align: center; cursor: pointer; color: #666; transition: color 0.2s ease;">
+                    © 关于我们
+                </div>
+            </div>
+        </div>
+
+        <!-- 中心主区域 -->
+        <div class="main-content-wrapper">
+            <div class="main-area text-center" id="mainArea">
+                <div class="main-title">你好，我是你的法律顾问师!</div>
+
+                <!-- 聊天区域展示 -->
+                <div id="chat" class="mt-5"></div>
+
+                <!-- 输入框 -->
+                <div class="input-container">
+                    <div class="input-box position-relative">
+                        <!-- 关键词标签区域 -->
+                        <div class="keywords-container" id="keywordsContainer"></div>
+                        <!-- 分隔线 -->
+                        <div class="input-divider" id="inputDivider" style="display: none;"></div>
+                        <!-- 文本输入区域 -->
+                        <div id="input" class="chat-input" contenteditable="true" data-placeholder="发送消息或输入 ..." role="textbox" aria-multiline="true"></div>
+                        <!-- 隐藏的 textarea，用于获取纯文本值 -->
+                        <textarea id="input-hidden" style="position: absolute; opacity: 0; pointer-events: none; height: 0; width: 0;" aria-hidden="true"></textarea>
+                    </div>
+                    <button class="btn btn-primary send-btn"  id="sendBtn">↑</button>
+                </div>
+
+                <!-- 建议按钮 -->
+                <div class="bottom-buttons">
+                    <button class="btn_c btn-light suggest-btn" data-suggest="请帮我分析一下这个合同的法律风险">📋 合同风险分析</button>
+                    <button class="btn_c btn-light suggest-btn" data-suggest="请提供相关的法律案例">⚖️ 相关案例</button>
+                    <button class="btn_c btn-light suggest-btn" data-suggest="请查询相关的法律条文">📚 法律条文</button>
+                    <button class="btn_c btn-light suggest-btn" data-suggest="请帮我起草一份起诉书">✍️ 起草起诉书</button>
+                    <button class="btn_c btn-light suggest-btn" data-suggest="请解释一下这个法律概念">💡 法律咨询</button>
+                    <button class="btn_c btn-light suggest-btn" data-suggest="请帮我审查这份合同">🔍 合同审查</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 提示词增强 - 右下角浮动面板 -->
+    <div class="prompt-enhance-sidebar collapsed">
+        <div class="prompt-enhance-header">
+            <div class="prompt-enhance-title">
+                <svg class="prompt-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span class="title-text-expanded">智能设置</span>
+                <span class="title-text-collapsed">自定义AI法律提示器</span>
+            </div>
+            <button class="prompt-enhance-toggle" id="promptEnhanceToggle" title="折叠/展开">
+                <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+        <div class="prompt-enhance-content" id="promptEnhanceContent">
+            <!-- 提示词启动/停止设置 -->
+            <div class="prompt-section prompt-control-section">
+                <div class="prompt-control-buttons">
+                    <button class="btn btn-primary btn-sm prompt-start-btn" id="promptStartBtn" title="启动提示词增强功能">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 5V19L19 12L8 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <span>启动</span>
+                    </button>
+                    <button class="btn btn-secondary btn-sm prompt-stop-btn" id="promptStopBtn" title="停止提示词增强功能" disabled>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="6" width="12" height="12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>停止</span>
+                    </button>
+                </div>
+                <div class="prompt-status" id="promptStatus">
+                    <span class="status-indicator status-off"></span>
+                    <span class="status-text">未启动</span>
+                </div>
+            </div>
+            <div class="prompt-section">
+                <div class="prompt-section-header">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path
+                            d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <label for="pe-scenario" class="section-label">咨询场景</label>
+                </div>
+                <select id="pe-scenario" class="form-select form-select-sm prompt-select">
+                    <option value="consult">📋 法律咨询</option>
+                    <option value="case_analysis">⚖️ 案例分析</option>
+                    <option value="drafting">📝 文书起草</option>
+                </select>
+            </div>
+    
+            <div class="prompt-section">
+                <div class="prompt-section-header">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <label for="pe-style" class="section-label">回答风格</label>
+                </div>
+                <select id="pe-style" class="form-select form-select-sm prompt-select">
+                    <option value="正式/严谨">🎯 正式/严谨</option>
+                    <option value="简洁/直观">💡 简洁/直观</option>
+                    <option value="教学/分步">📚 教学/分步</option>
+                </select>
+            </div>
+    
+            <div class="prompt-section">
+                <div class="prompt-section-header prompt-section-header-inline">
+                    <div class="header-left">
+                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path
+                                d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <label for="pe-cite" class="section-label">引用法条</label>
+                    </div>
+                    <div class="form-check prompt-checkbox-inline">
+                        <input class="form-check-input" type="checkbox" id="pe-cite" checked>
+                        <label class="form-check-label" for="pe-cite">自动引用</label>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="prompt-section">
+                <div class="prompt-section-header">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <label for="pe-reasoning" class="section-label">推理深度</label>
+                </div>
+                <select id="pe-reasoning" class="form-select form-select-sm prompt-select">
+                    <option value="充分">🔍 充分推理</option>
+                    <option value="中等">⚖️ 中等推理</option>
+                    <option value="简要">📌 简要推理</option>
+                </select>
+            </div>
+    
+            <div class="prompt-section drafting-only" style="display:none;">
+                <div class="prompt-section-header">
+                    <svg class="section-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <label for="pe-docType" class="section-label">文书类型</label>
+                </div>
+                <select id="pe-docType" class="form-select form-select-sm prompt-select">
+                    <option value="起诉状">📄 起诉状</option>
+                    <option value="答辩状">📋 答辩状</option>
+                    <option value="上诉状">📝 上诉状</option>
+                    <option value="代理词">📑 代理词</option>
+                </select>
+            </div>
+    
+            <div class="prompt-tips">
+                <div class="tips-header">
+                    <svg class="tips-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>提示</span>
+                </div>
+                <p class="tips-content">根据您的需求调整设置，AI法律顾问将为您提供更精准的咨询服务</p>
+            </div>
+        </div>
+    </div>
+    <!-- 右侧书签区域 -->
+    <div class="bookmarks-container">
+        <div class="bookmark-item" data-url="https://www.pkulaw.com/" data-title="北大法宝">
+            <div class="bookmark-tab" data-short="法宝" data-full="北大法宝">法宝</div>
+        </div>
+        <div class="bookmark-item" data-url="https://wenshu.court.gov.cn/" data-title="裁判文书网">
+            <div class="bookmark-tab" data-short="文书" data-full="裁判文书网">文书</div>
+        </div>
+        <div class="bookmark-item" data-url="https://www.12309.gov.cn/" data-title="检察院在线">
+            <div class="bookmark-tab" data-short="检察" data-full="12309检察服务中心">检察</div>
+        </div>
+        <div class="bookmark-item" data-url="https://flk.npc.gov.cn/" data-title="国家法律法规数据库">
+            <div class="bookmark-tab" data-short="法规" data-full="国家法律法规数据库">法规</div>
+        </div>
+        <div class="bookmark-item" data-url="https://www.court.gov.cn/" data-title="中国法院网">
+            <div class="bookmark-tab" data-short="法院" data-full="中国法院网">法院</div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 聊天配置文件 -->
+    <script src="/src/pages/MainPage/Js/chat-config.js"></script>
+    <script src="/src/pages/MainPage/Js/prompt-enhance.js"></script>
+    <script src="/src/pages/MainPage/Js/main.js"></script>
+    <script src="/src/pages/common/navbar.js"></script>
+    <!-- 页面加载完成标记 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                document.body.classList.add('loaded');
+            }, 100);
+            
+            // 提示词增强区域折叠/展开功能
+            const promptEnhanceToggle = document.getElementById('promptEnhanceToggle');
+            const promptEnhanceSidebar = document.querySelector('.prompt-enhance-sidebar');
+            const promptEnhanceHeader = document.querySelector('.prompt-enhance-header');
+            
+            if (promptEnhanceToggle && promptEnhanceSidebar && promptEnhanceHeader) {
+                // 计算并设置折叠状态下的容器宽度
+                function adjustCollapsedWidth() {
+                    if (promptEnhanceSidebar.classList.contains('collapsed')) {
+                        const titleText = promptEnhanceSidebar.querySelector('.title-text-collapsed');
+                        const promptIcon = promptEnhanceSidebar.querySelector('.prompt-icon');
+                        const toggleBtn = promptEnhanceSidebar.querySelector('.prompt-enhance-toggle');
+                        
+                        if (titleText) {
+                            // 创建一个临时元素来测量文本宽度
+                            const tempSpan = document.createElement('span');
+                            tempSpan.style.visibility = 'hidden';
+                            tempSpan.style.position = 'absolute';
+                            tempSpan.style.whiteSpace = 'nowrap';
+                            tempSpan.style.fontSize = window.getComputedStyle(titleText).fontSize;
+                            tempSpan.style.fontFamily = window.getComputedStyle(titleText).fontFamily;
+                            tempSpan.style.fontWeight = window.getComputedStyle(titleText).fontWeight;
+                            tempSpan.textContent = titleText.textContent;
+                            document.body.appendChild(tempSpan);
+                            
+                            const textWidth = tempSpan.offsetWidth;
+                            document.body.removeChild(tempSpan);
+                            
+                            // 计算所需宽度：图标宽度 + 文本宽度 + 按钮宽度 + 内边距
+                            const iconWidth = promptIcon ? 24 : 0;
+                            const toggleWidth = toggleBtn ? 32 : 0;
+                            const padding = 24; // 左右内边距
+                            const gap = 8; // 间距
+                            
+                            // 考虑文本换行，使用最大单行宽度
+                            const maxTextWidth = Math.min(textWidth, 160); // 限制最大文本宽度
+                            const calculatedWidth = Math.max(80, iconWidth + maxTextWidth + toggleWidth + padding + gap);
+                            
+                            // 设置容器宽度，但不超过最大宽度
+                            promptEnhanceSidebar.style.width = Math.min(calculatedWidth, 200) + 'px';
+                        }
+                    } else {
+                        // 展开状态，恢复默认宽度
+                        promptEnhanceSidebar.style.width = '';
+                    }
+                }
+                
+                // 监听折叠/展开事件
+                promptEnhanceHeader.addEventListener('click', function() {
+                    const isCollapsed = promptEnhanceSidebar.classList.contains('collapsed');
+                    promptEnhanceSidebar.classList.toggle('collapsed');
+                    
+                    // 展开时确保内容正确显示
+                    if (isCollapsed) {
+                        const content = document.getElementById('promptEnhanceContent');
+                        if (content) {
+                            // 先设置display，再触发动画
+                            content.style.display = 'flex';
+                            content.style.flexDirection = 'column';
+                            requestAnimationFrame(() => {
+                                content.style.opacity = '1';
+                            });
+                        }
+                    }
+                    
+                    // 延迟调整宽度，等待DOM更新
+                    setTimeout(() => {
+                        adjustCollapsedWidth();
+                    }, 10);
+                });
+                
+                // 初始加载时，如果是折叠状态，调整宽度
+                if (promptEnhanceSidebar.classList.contains('collapsed')) {
+                    setTimeout(() => {
+                        adjustCollapsedWidth();
+                    }, 100);
+                }
+                
+                // 监听窗口大小变化，重新调整宽度
+                let resizeTimer;
+                window.addEventListener('resize', function() {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        if (promptEnhanceSidebar.classList.contains('collapsed')) {
+                            adjustCollapsedWidth();
+                        }
+                    }, 100);
+                });
+            }
+            
+            // 监听场景变化，显示/隐藏文书类型选项
+            const scenarioSelect = document.getElementById('pe-scenario');
+            const draftingSections = document.querySelectorAll('.drafting-only');
+            
+            if (scenarioSelect) {
+                // 初始化时检查是否需要显示文书类型选项
+                function updateDraftingSections() {
+                    const isDrafting = scenarioSelect.value === 'drafting';
+                    draftingSections.forEach(section => {
+                        if (isDrafting) {
+                            section.style.display = 'block';
+                            section.style.opacity = '0';
+                            section.style.transform = 'translateY(-10px)';
+                            // 使用requestAnimationFrame确保动画流畅
+                            requestAnimationFrame(() => {
+                                section.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                                section.style.opacity = '1';
+                                section.style.transform = 'translateY(0)';
+                            });
+                        } else {
+                            section.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                            section.style.opacity = '0';
+                            section.style.transform = 'translateY(-10px)';
+                            setTimeout(() => {
+                                if (scenarioSelect.value !== 'drafting') {
+                                    section.style.display = 'none';
+                                }
+                            }, 300);
+                        }
+                    });
+                }
+                
+                // 初始化
+                updateDraftingSections();
+                
+                // 监听变化
+                scenarioSelect.addEventListener('change', updateDraftingSections);
+            }
+
+            // 提示词增强启动/停止功能
+            const promptStartBtn = document.getElementById('promptStartBtn');
+            const promptStopBtn = document.getElementById('promptStopBtn');
+            const promptStatus = document.getElementById('promptStatus');
+            const statusIndicator = promptStatus?.querySelector('.status-indicator');
+            const statusText = promptStatus?.querySelector('.status-text');
+            
+            // 提示词增强状态管理
+            let promptEnhanceEnabled = false;
+            
+            function updatePromptStatus(enabled) {
+                promptEnhanceEnabled = enabled;
+                
+                if (enabled) {
+                    // 启动状态
+                    if (promptStartBtn) promptStartBtn.disabled = true;
+                    if (promptStopBtn) promptStopBtn.disabled = false;
+                    if (statusIndicator) {
+                        statusIndicator.classList.remove('status-off');
+                        statusIndicator.classList.add('status-on');
+                    }
+                    if (statusText) statusText.textContent = '已启动';
+                    if (promptStatus) promptStatus.classList.add('status-active');
+                } else {
+                    // 停止状态
+                    if (promptStartBtn) promptStartBtn.disabled = false;
+                    if (promptStopBtn) promptStopBtn.disabled = true;
+                    if (statusIndicator) {
+                        statusIndicator.classList.remove('status-on');
+                        statusIndicator.classList.add('status-off');
+                    }
+                    if (statusText) statusText.textContent = '未启动';
+                    if (promptStatus) promptStatus.classList.remove('status-active');
+                }
+            }
+            
+            // 初始化状态
+            updatePromptStatus(false);
+            
+            // 启动按钮事件
+            if (promptStartBtn) {
+                promptStartBtn.addEventListener('click', function() {
+                    updatePromptStatus(true);
+                    console.log('提示词增强功能已启动');
+                    // 这里可以添加实际的启动逻辑
+                });
+            }
+            
+            // 停止按钮事件
+            if (promptStopBtn) {
+                promptStopBtn.addEventListener('click', function() {
+                    updatePromptStatus(false);
+                    console.log('提示词增强功能已停止');
+                    // 这里可以添加实际的停止逻辑
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帮助中心 - AI Chat</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义 CSS -->
+    <link rel="icon" href="/src/pages/MainPage/Utilities/Images/help.png" type="image/png">
+    <link href="/src/pages/HelpPage/Css/help.css" rel="stylesheet">
+    <link href="/src/pages/common/navbar.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 返回按钮 -->
+    <div class="back-btn">
+        <a href="/" class="btn btn-outline-light">
+            <i class="fas fa-arrow-left"></i> 返回主页
+        </a>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">加载中...</span>
+        </div>
+    </div>
+
+    <!-- 错误提示容器 -->
+    <div id="alert-container" class="alert-container"></div>
+
+    <div class="container-fluid">
+        <div class="help-container">
+            <!-- 页面标题 -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-question-circle"></i> 帮助中心
+                </h1>
+                <p class="page-subtitle">在这里找到您需要的所有帮助信息</p>
+            </div>
+
+            <!-- 搜索框 -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="help-search" placeholder="搜索帮助内容..." />
+                    <button class="btn btn-primary" onclick="HelpPage.searchHelp()">
+                        <i class="fas fa-search"></i> 搜索
+                    </button>
+                </div>
+            </div>
+
+            <!-- 快速开始 -->
+            <div class="help-section-card">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-rocket"></i></div>
+                    <h2>🚀 快速开始</h2>
+                </div>
+                <div class="quick-start-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>输入问题</h4>
+                            <p>在对话框中输入您的法律问题，尽量详细描述情况</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>发送请求</h4>
+                            <p>点击发送按钮或按 Enter 键提交您的问题</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>获得建议</h4>
+                            <p>AI助手会为您提供专业的法律建议和解答</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>继续对话</h4>
+                            <p>您可以继续追问或开始新的对话，所有记录都会保存</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 常见问题 -->
+            <div class="help-section-card">
+                <div class="section-header" onclick="HelpPage.toggleSection(this)">
+                    <div class="section-icon"><i class="fas fa-question-circle"></i></div>
+                    <h2>❓ 常见问题</h2>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="help-content">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="HelpPage.toggleFaq(this)">
+                            <i class="fas fa-question"></i>
+                            <span>AI助手能处理哪些类型的法律问题？</span>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>我们的AI助手可以处理合同法、劳动法、婚姻法、房产法、刑法、知识产权法等多个领域的法律问题，提供专业的法律咨询和建议。支持合同审查、法律条文解释、案例分析等多种服务。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="HelpPage.toggleFaq(this)">
+                            <i class="fas fa-question"></i>
+                            <span>AI提供的法律建议是否具有法律效力？</span>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AI提供的建议仅供参考，不具有法律效力。对于重要的法律事务，特别是涉及诉讼、合同签署等关键事项，强烈建议咨询专业律师。AI助手可以帮助您初步了解法律问题，但不能替代专业律师的法律意见。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="HelpPage.toggleFaq(this)">
+                            <i class="fas fa-question"></i>
+                            <span>如何保存重要的对话内容？</span>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>您可以点击消息旁边的收藏按钮（⭐），将重要内容保存到收藏夹中。收藏的内容可以在"我的收藏"页面查看和管理。所有对话记录也会自动保存，您可以在历史记录中随时查看。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="HelpPage.toggleFaq(this)">
+                            <i class="fas fa-question"></i>
+                            <span>对话记录会被保存多久？</span>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>对话记录会永久保存在您的账户中，您可以随时在历史对话中查看。如果您需要删除某些记录，可以在历史记录页面进行删除操作。我们建议定期整理和备份重要的对话内容。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="HelpPage.toggleFaq(this)">
+                            <i class="fas fa-question"></i>
+                            <span>如何获得更准确的回答？</span>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>为了获得更准确的回答，建议您：1. 详细描述问题的背景和具体情况；2. 提供相关的文件或资料（如合同、协议等）；3. 明确说明您希望了解的具体法律问题；4. 对于复杂问题，可以分步骤进行咨询。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 功能介绍 -->
+            <div class="help-section-card">
+                <div class="section-header" onclick="HelpPage.toggleSection(this)">
+                    <div class="section-icon"><i class="fas fa-tools"></i></div>
+                    <h2>🔧 功能介绍</h2>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="help-content">
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                            <h4>💬 智能对话</h4>
+                            <p>与AI助手进行自然语言对话，获得专业的法律咨询服务。支持多轮对话，上下文理解能力强。</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-history"></i></div>
+                            <h4>📚 历史记录</h4>
+                            <p>查看和管理您的历史对话记录，方便回顾之前的咨询内容。支持搜索和筛选功能。</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-star"></i></div>
+                            <h4>⭐ 收藏功能</h4>
+                            <p>收藏重要的法律建议和信息，建立个人法律知识库。支持分类管理和快速检索。</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-gamepad"></i></div>
+                            <h4>🎮 法律小游戏</h4>
+                            <p>通过趣味游戏学习法律知识，提高法律素养。完成任务可获得金币奖励。</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-user-circle"></i></div>
+                            <h4>👤 个人中心</h4>
+                            <p>管理个人信息、查看账户设置、管理收藏和分享链接。个性化定制您的使用体验。</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+                            <h4>📊 数据统计</h4>
+                            <p>查看您的对话统计、使用频率和学习进度，了解您的使用习惯和成长轨迹。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使用技巧 -->
+            <div class="help-section-card">
+                <div class="section-header" onclick="HelpPage.toggleSection(this)">
+                    <div class="section-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h2>💡 使用技巧</h2>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="help-content">
+                    <div class="tip-list">
+                        <div class="tip-item">
+                            <div class="tip-icon"><i class="fas fa-file-alt"></i></div>
+                            <div class="tip-content">
+                                <h4>📝 详细描述问题</h4>
+                                <p>提供详细的背景信息和具体情况，包括时间、地点、人物关系等，有助于AI给出更准确的建议。避免使用过于简短的描述。</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon"><i class="fas fa-bullseye"></i></div>
+                            <div class="tip-content">
+                                <h4>🎯 明确咨询目标</h4>
+                                <p>明确说明您希望了解的具体法律问题或需要的帮助类型。例如："我想了解劳动合同解除的相关法律规定"。</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="tip-content">
+                                <h4>🔄 分步骤咨询</h4>
+                                <p>对于复杂问题，可以分步骤进行咨询，逐步深入了解。先了解基础概念，再深入具体细节。</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon"><i class="fas fa-bookmark"></i></div>
+                            <div class="tip-content">
+                                <h4>📋 整理关键信息</h4>
+                                <p>及时收藏重要的法律条文和建议，方便后续参考。建立个人法律知识库，提高学习效率。</p>
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <div class="tip-icon"><i class="fas fa-redo"></i></div>
+                            <div class="tip-content">
+                                <h4>🔄 多角度提问</h4>
+                                <p>如果对回答有疑问，可以从不同角度重新提问，或者要求AI提供更详细的解释和案例分析。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 隐私安全 -->
+            <div class="help-section-card">
+                <div class="section-header" onclick="HelpPage.toggleSection(this)">
+                    <div class="section-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h2>🔒 隐私安全</h2>
+                    <span class="toggle-icon"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="help-content">
+                    <div class="security-list">
+                        <div class="security-item">
+                            <div class="security-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="security-content">
+                                <h4>🛡️ 数据保护</h4>
+                                <p>我们严格保护用户隐私，对话内容仅用于提供法律咨询服务。所有数据都经过加密存储，不会泄露给第三方。</p>
+                            </div>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-icon"><i class="fas fa-lock"></i></div>
+                            <div class="security-content">
+                                <h4>🔐 信息加密</h4>
+                                <p>所有数据传输都经过HTTPS加密处理，确保信息安全。服务器采用多层安全防护，防止数据泄露和攻击。</p>
+                            </div>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-icon"><i class="fas fa-trash-alt"></i></div>
+                            <div class="security-content">
+                                <h4>🗑️ 数据删除</h4>
+                                <p>您可以随时删除对话记录和个人信息。删除操作会立即生效，相关数据将从服务器中永久清除。</p>
+                            </div>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-icon"><i class="fas fa-user-secret"></i></div>
+                            <div class="security-content">
+                                <h4>👤 账户安全</h4>
+                                <p>我们采用安全的身份验证机制，支持密码加密存储。建议您定期修改密码，不要与他人分享账户信息。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快捷链接 -->
+            <div class="quick-links-section">
+                <h3><i class="fas fa-link"></i> 快捷链接</h3>
+                <div class="quick-links-grid">
+                    <a href="/" class="quick-link-card">
+                        <i class="fas fa-home"></i>
+                        <span>返回首页</span>
+                    </a>
+                    <a href="/Page/UserCenterPage/user.html" class="quick-link-card">
+                        <i class="fas fa-user-circle"></i>
+                        <span>个人中心</span>
+                    </a>
+                    <a href="/Page/FavoritePage/favorite.html" class="quick-link-card">
+                        <i class="fas fa-star"></i>
+                        <span>我的收藏</span>
+                    </a>
+                    <a href="/Page/MorePage/more.html" class="quick-link-card">
+                        <i class="fas fa-cog"></i>
+                        <span>更多功能</span>
+                    </a>
+                    <a href="/Page/GAME_Demo1_Page/GameMainMenu.html" class="quick-link-card">
+                        <i class="fas fa-gamepad"></i>
+                        <span>法律游戏</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="contact-card">
+                <div class="contact-header">
+                    <i class="fas fa-headset"></i>
+                    <h3>📞 需要更多帮助？</h3>
+                </div>
+                <p class="contact-description">如果您在使用过程中遇到问题，或有任何建议，请随时联系我们：</p>
+                <div class="contact-info-grid">
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>客服热线</strong>
+                            <p>400-123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>邮箱</strong>
+                            <p>support@legalai.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>工作时间</strong>
+                            <p>周一至周五 9:00-18:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-comments"></i>
+                        <div>
+                            <strong>在线客服</strong>
+                            <p>24小时服务</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- API 客户端 -->
+    <script src="/src/assets/Js/api-client.js"></script>
+    <!-- HelpPage JS -->
+    <script src="/src/pages/HelpPage/Js/help.js"></script>
+    <script src="/src/pages/common/navbar.js"></script>
+</body>
+</html>

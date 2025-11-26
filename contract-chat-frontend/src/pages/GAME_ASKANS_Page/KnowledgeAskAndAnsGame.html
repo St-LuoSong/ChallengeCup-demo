@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识问答挑战</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- 自定义 CSS -->
+    <link href="/src/pages/common/navbar.css" rel="stylesheet">
+    <link href="/src/pages/GAME_ASKANS_Page/CSS/KnowledgeAskAndAnsGame.css" rel="stylesheet">
+</head>
+
+<body class="knowledge-page">
+    <div class="back-btn-container">
+        <a href="/game1" class="back-home-btn">
+            <i class="bi bi-house-door-fill"></i>
+            <span class="back-btn-text">返回游戏主菜单</span>
+        </a>
+    </div>
+
+    <div class="container-xl knowledge-wrapper py-4">
+        <div class="row g-4">
+            <div class="col-12">
+                <div id="welcomeScreen" class="knowledge-hero shadow-sm">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-7">
+                            <h1 class="knowledge-title fw-bold mb-3">知识问答挑战</h1>
+                            <p class="text-muted mb-4">
+                                通过多角度、多情境的题目练习，夯实法律基础知识。完成挑战获得金币，解锁更多板块，逐步成为法律达人。
+                            </p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button class="btn btn-primary btn-lg knowledge-start-btn" onclick="startGame()">
+                                    开始答题
+                                </button>
+                                <button class="btn btn-outline-light knowledge-history-btn"
+                                    onclick="showHistoryDetails()">
+                                    查看历史记录
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="daily-progress-card shadow-sm">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <small class="text-uppercase text-muted">今日可获取奖励</small>
+                                        <h4 class="fw-bold mb-0">
+                                            <span id="dailyGoldCounts">0/5</span>
+                                        </h4>
+                                    </div>
+                                    <div class="daily-icon">
+                                        <i class="bi bi-calendar2-check"></i>
+                                    </div>
+                                </div>
+                                <p class="text-muted small mb-0">完成知识问答可获得金币奖励，最高 5 次。保持专注，稳步提升！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="historyDetails" class="knowledge-history mt-4" style="display: none;">
+                        <h5 class="fw-bold mb-3">历史记录</h5>
+                        <div id="historyList" class="history-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-8">
+                <!-- 学习统计与激励卡片（仅在欢迎界面显示） -->
+                <div id="learningStatsCard" class="knowledge-stats-card shadow-sm mb-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="stats-item">
+                                <div class="stats-icon">
+                                    <i class="bi bi-trophy-fill"></i>
+                                </div>
+                                <div class="stats-content">
+                                    <h6 class="stats-label">累计答题</h6>
+                                    <h3 class="stats-value" id="totalQuestionsCount">0</h3>
+                                    <small class="stats-desc">道题目</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-item">
+                                <div class="stats-icon">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                </div>
+                                <div class="stats-content">
+                                    <h6 class="stats-label">平均正确率</h6>
+                                    <h3 class="stats-value" id="averageAccuracy">0%</h3>
+                                    <small class="stats-desc">持续提升中</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-item">
+                                <div class="stats-icon">
+                                    <i class="bi bi-fire"></i>
+                                </div>
+                                <div class="stats-content">
+                                    <h6 class="stats-label">连续学习</h6>
+                                    <h3 class="stats-value" id="consecutiveDays">0</h3>
+                                    <small class="stats-desc">天</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-item">
+                                <div class="stats-icon">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <div class="stats-content">
+                                    <h6 class="stats-label">最佳成绩</h6>
+                                    <h3 class="stats-value" id="bestScore">0%</h3>
+                                    <small class="stats-desc">继续加油！</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="motivational-quote mt-4">
+                        <i class="bi bi-quote"></i>
+                        <p class="quote-text" id="motivationalText">每一次练习都是向法律达人迈进的一步！</p>
+                    </div>
+                </div>
+
+                <div class="knowledge-main-card-wrapper">
+                    <div class="knowledge-main-card shadow-sm">
+                        <div id="questionArea" class="knowledge-question-area">
+                            <div class="knowledge-question-layout">
+                                <div class="knowledge-question-content">
+                                    <div class="question-card">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="badge bg-primary-subtle text-primary fw-semibold">知识问答进行中</span>
+                                        </div>
+                                        <h4 id="questionText" class="fw-bold">问题将在这里显示</h4>
+                                    </div>
+                                    <div id="optionsArea" class="options-area"></div>
+                                </div>
+                                <div class="knowledge-actions">
+                                    <button class="btn btn-outline-info me-2" id="viewWrongBtn" onclick="showWrongQuestionsModal()"
+                                        style="display:none;">
+                                        <i class="bi bi-exclamation-triangle-fill me-1"></i>查看错题
+                                    </button>
+                                    <button class="btn btn-outline-secondary me-2" id="prevBtn" onclick="prevQuestion()"
+                                        style="display:none;">上一题</button>
+                                    <button class="btn btn-success me-2" id="nextBtn" onclick="nextQuestion()"
+                                        style="display:none;">下一题</button>
+                                    <button class="btn btn-primary me-2" id="finalSubmitBtn"
+                                        onclick="submitFinalResults()" disabled>提交</button>
+                                    <button class="btn btn-outline-light" onclick="restartGame()">重新开始</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-4" id="sideCardsColumn">
+                <div class="knowledge-side-card shadow-sm mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-lightbulb me-2 text-warning"></i>作答小贴士</h5>
+                    <ul class="list-unstyled knowledge-tips">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>认真阅读题干，注意情境中的细节。</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>根据法条定位关键词，判断适用条款。</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>答错的题目会自动进入错题本，便于复盘。</li>
+                    </ul>
+                </div>
+
+                <div class="knowledge-side-card shadow-sm mb-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-collection me-2 text-primary"></i>错题本</h5>
+                    <p class="text-muted small mb-3">点击下方按钮查看错题详情，梳理薄弱知识点。</p>
+                    <button class="btn btn-outline-primary w-100" onclick="showWrongQuestionsModal()">打开错题集</button>
+                </div>
+
+                <div class="knowledge-side-card shadow-sm">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-journal-text me-2 text-info"></i>学习进度</h5>
+                    <p class="text-muted small mb-3">完成每日答题目标，持续累积金币和准确率。</p>
+                    <button class="btn btn-outline-info w-100" id="viewSummaryBtn" onclick="showGameSummaryModal()" style="display: none;">
+                        <i class="bi bi-trophy-fill me-1"></i>查看挑战总结
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-xl-4" id="answerCardColumn" style="display:none;">
+                <button id="toggleAnswerCardSideBtn" class="answer-card-toggle-btn" title="显示/隐藏答题卡">
+                    <i class="bi bi-list-ul"></i>
+                </button>
+                <aside id="answerCardPanel" class="knowledge-answer-card">
+                    <div class="answer-card-header">
+                        <span>答题卡</span>
+                        <button id="toggleAnswerCardBtn"
+                            class="btn btn-sm btn-outline-secondary">隐藏</button>
+                    </div>
+                    <div id="answerCardGrid" class="answer-card-grid"></div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 错题详情弹窗（文档式） -->
+    <div class="modal fade" id="wrongDetailModal" tabindex="-1" aria-labelledby="wrongDetailLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="wrongDetailLabel">错题详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="wrongDetailContent"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" id="wrongDetailDeleteBtn" class="btn btn-danger">删除此错题</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/src/pages/GAME_ASKANS_Page/JS/KnowledgeAskAndAnsGame.js"></script>
+    <script src="/src/pages/common/navbar.js"></script>
+</body>
+
+</html>

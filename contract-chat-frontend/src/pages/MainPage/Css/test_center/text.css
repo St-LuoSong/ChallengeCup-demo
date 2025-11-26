@@ -1,0 +1,420 @@
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden; /* 防止页面整体滚动 */
+    transition: all 0.5s ease;
+}
+
+/* 标题位于输入框正上方 */
+.main-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+
+    transition: opacity 0.4s ease;
+}
+
+/* 标题文字动画 */
+.main-title .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(1em);
+    animation: fadeInUp 0.5s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 为每个字符设置不同的动画延迟 */
+.main-title .char:nth-child(1) { animation-delay: 0.1s; }
+.main-title .char:nth-child(2) { animation-delay: 0.2s; }
+.main-title .char:nth-child(3) { animation-delay: 0.3s; }
+.main-title .char:nth-child(4) { animation-delay: 0.4s; }
+.main-title .char:nth-child(5) { animation-delay: 0.5s; }
+.main-title .char:nth-child(6) { animation-delay: 0.6s; }
+.main-title .char:nth-child(7) { animation-delay: 0.7s; }
+.main-title .char:nth-child(8) { animation-delay: 0.8s; }
+.main-title .char:nth-child(9) { animation-delay: 0.9s; }
+.main-title .char:nth-child(10) { animation-delay: 1.0s; }
+.main-title .char:nth-child(11) { animation-delay: 1.1s; }
+.main-title .char:nth-child(12) { animation-delay: 1.2s; }
+.main-title .char:nth-child(13) { animation-delay: 1.3s; }
+
+/* 聊天消息区域（初始隐藏高度） */
+#chat {
+    display: flex;
+    flex-direction: column;
+    width: 800px; /* 增加聊天区域宽度 */
+    max-height: 0;
+    overflow-y: hidden;
+    opacity: 0;
+    transition: all 0.5s ease;
+    flex: 1; /* 占据可用空间 */
+    min-height: 0; /* 允许flex子元素缩小 */
+}
+
+/* 激活聊天模式后展开消息区域 */
+.main-area.chat-active #chat {
+    width: 100%;
+    max-height: calc(100vh - 240px); /* 增加底部空间，考虑输入框可能的最大高度 */
+    opacity: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px 20px 20px 20px;
+    flex: 1; /* 占据可用空间 */
+    min-height: 0; /* 允许flex子元素缩小 */
+}
+
+/* 自定义滚动条样式 */
+.main-area.chat-active #chat::-webkit-scrollbar {
+    width: 8px;
+}
+
+.main-area.chat-active #chat::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+.main-area.chat-active #chat::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.main-area.chat-active #chat::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Firefox滚动条样式 */
+.main-area.chat-active #chat {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) rgba(0, 0, 0, 0.05);
+}
+
+/* 输入框容器 - 包含输入框和发送按钮 */
+.input-container {
+    width: 600px;
+    margin-top: auto;
+    position: sticky;
+    bottom: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    z-index: 10;
+    flex-shrink: 0; /* 防止容器被压缩 */
+    max-height: calc(100vh - 40px); /* 限制最大高度，留出上下padding */
+    text-align: left; /* 确保容器内文本左对齐 */
+}
+
+/* 输入框始终固定在页面底部 */
+.input-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-height: 220px; /* 限制输入框容器最大高度（200px内容 + 20px padding） */
+    overflow: hidden; /* 防止容器扩展 */
+    position: relative;
+    border-radius: 16px;
+    border: 1px solid #d0d0d0;
+    background-color: white;
+    text-align: left; /* 确保容器内文本左对齐 */
+}
+
+/* 关键词容器 - 显示在顶部 */
+.keywords-container {
+    display: none; /* 默认隐藏，有内容时显示 */
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px 6px 12px;
+    min-height: 0;
+    max-height: 60px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-items: flex-start;
+    background: rgba(248, 250, 252, 0.6);
+    border-radius: 16px 16px 0 0;
+    border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.keywords-container:empty {
+    display: none !important;
+}
+
+/* 分隔线 */
+.input-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.15), transparent);
+    margin: 2px 12px;
+    flex-shrink: 0;
+}
+.chat-input:focus{
+    outline: none;
+    border: 0.1px solid white; /* 自定义焦点边框 */
+}
+
+/* 按钮样式保持 */
+.chat-input {
+    border-radius: 0 0 16px 16px;
+    padding: 10px 16px 12px 16px; /* 上边距减小，因为关键词区域在上面 */
+    min-height: 44px;
+    max-height: 160px; /* 减小最大高度，为关键词区域留出空间 */
+    border: none;
+    width: 100%;
+    resize: none;
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-y: auto; /* 内容超出时内部滚动 */
+    overflow-x: hidden; /* 防止横向滚动 */
+    word-break: break-word;
+    white-space: pre-wrap;
+    /* 设置每行字数限制（假设每个汉字16px，48个汉字约768px） */
+    max-width: 100%;
+    box-sizing: border-box;
+    /* 显示滚动条（当内容超出时） */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+    -ms-overflow-style: auto; /* IE and Edge */
+    /* 动态调整高度 */
+    height: auto;
+    /* 防止输入框扩展导致页面高度变化 */
+    flex: 1;
+    min-height: 0;
+    /* contenteditable 样式 */
+    outline: none;
+    background-color: transparent;
+    /* 强制文本左对齐 */
+    text-align: left !important;
+    direction: ltr !important;
+}
+
+/* 修复RTL方向对内容的影响 - 确保所有内容左对齐 */
+.chat-input > * {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+.chat-input[contenteditable="true"]:empty {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* 确保所有文本节点和元素都左对齐 */
+.chat-input p,
+.chat-input div,
+.chat-input span,
+.chat-input br {
+    text-align: left !important;
+    direction: ltr !important;
+}
+
+/* 当没有关键词时，输入框显示完整圆角 */
+.input-box .chat-input {
+    border-radius: 16px;
+    padding-top: 12px;
+}
+
+/* 当有关键词时，输入框只显示底部圆角 */
+.input-box:has(.keywords-container[style*="flex"]) .chat-input {
+    border-radius: 0 0 16px 16px;
+    padding-top: 8px;
+}
+
+/* contenteditable 占位符 */
+.chat-input[contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    color: #999;
+    pointer-events: none;
+}
+
+.chat-input[contenteditable="true"]:focus::before {
+    display: none;
+}
+
+/* 关键词标记样式 - Cursor风格 */
+.keyword-tag {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(102, 126, 234, 0.08);
+    color: #667eea;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(102, 126, 234, 0.15);
+    position: relative;
+    user-select: none;
+    white-space: nowrap;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+}
+
+.keyword-tag:hover {
+    background: rgba(102, 126, 234, 0.12);
+    border-color: rgba(102, 126, 234, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+}
+
+.keyword-tag:active {
+    transform: translateY(0);
+}
+
+.keyword-tag .keyword-prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    width: 16px;
+    height: 16px;
+    transition: all 0.2s ease;
+    color: #667eea;
+}
+
+.keyword-tag:hover .keyword-prefix {
+    transform: scale(1.15);
+}
+
+.keyword-tag .keyword-prefix::before {
+    content: '#';
+    display: block;
+}
+
+.keyword-tag:hover .keyword-prefix::before {
+    content: '×';
+    color: #dc3545;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.keyword-tag .keyword-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Webkit浏览器的滚动条样式（仅在内容超出时显示） */
+.chat-input::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-input::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+}
+
+.chat-input::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.chat-input::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.send-btn {
+    border-radius: 100%;
+    position: relative;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: #0d6efd;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+    align-self: flex-end;
+    margin-bottom: 12px;
+}
+
+.send-btn:hover {
+    background-color: #0b5ed7;
+}
+
+/* 注意：用户与AI消息样式已移至main.css，避免样式冲突 */
+
+/* 历史对话列表样式 */
+.history-list {
+    transition: max-height 0.3s ease;
+    padding-left: 15px;
+}
+
+.history-item {
+    padding: 8px 15px;
+    margin: 5px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.2s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* 历史记录项中的操作按钮容器 */
+.history-item > div[style*="display: flex"] {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.delete-btn {
+    position: relative; /* 改为相对定位，不再使用绝对定位 */
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: rgba(255, 0, 0, 0.1);
+    color: #ff0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.delete-btn:hover {
+    background-color: rgba(255, 0, 0, 0.2);
+    opacity: 1;
+}
+
+.history-item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.history-item.active {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.menu-item.active {
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* 建议按钮样式已移至 enhanced-ui.css，此处保留兼容性 */

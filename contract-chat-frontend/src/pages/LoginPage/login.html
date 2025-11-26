@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 | Contract Chat</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/pages/LoginPage/css/login.css" />
+</head>
+
+<body class="d-flex flex-column">
+  <main class="login-wrapper" id="loginMain">
+    <div class="login-container">
+      <!-- 左侧区域 (3/5) - 仅在非弹窗模式显示 -->
+      <div class="login-left-section" id="loginLeftSection">
+        <div class="left-content">
+          <div class="logo-container">
+            <img class="brand-logo" src="/src/pages/LoginPage/utilities/800-removebg-preview.png" alt="Contract Chat Logo" />
+          </div>
+          <div class="welcome-content">
+            <h2 class="welcome-title">欢迎来到</h2>
+            <h1 class="brand-title">Justice Go!</h1>
+            <p class="brand-subtitle">AI Judger 智能法律助手</p>
+            <div class="feature-list">
+              <div class="feature-item">
+                <i class="bi bi-shield-check"></i>
+                <span>智能法律咨询</span>
+              </div>
+              <div class="feature-item">
+                <i class="bi bi-lightning-charge"></i>
+                <span>快速问题解答</span>
+              </div>
+              <div class="feature-item">
+                <i class="bi bi-trophy"></i>
+                <span>法律知识游戏</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 装饰性背景元素 -->
+        <div class="decorative-elements">
+          <div class="floating-circle circle-1"></div>
+          <div class="floating-circle circle-2"></div>
+          <div class="floating-circle circle-3"></div>
+        </div>
+      </div>
+
+      <!-- 右侧区域 (2/5) -->
+      <div class="login-right-section">
+        <div class="login-form-container">
+          <div class="card shadow-sm w-100">
+            <div class="card-body p-4">
+              <div class="form-header">
+                <h1 class="h4 text-center fw-semibold text-dark mb-2">Justice Go! & AI Judger</h1>
+                <p class="text-center text-muted mb-4 small">登录您的账户</p>
+              </div>
+              <form>
+              <!-- 学号输入 -->
+              <div class="form-group-wrapper">
+                <label for="college-id" class="form-label-icon">
+                  <i class="bi bi-person-badge"></i>
+                  <span>学号</span>
+                </label>
+                <div class="input-wrapper">
+                  <input type="text" class="form-control form-input-enhanced" id="college-id" name="college-id"
+                    placeholder="请输入学号（可选）" />
+                </div>
+              </div>
+
+              <!-- 帐号/邮箱输入（带切换按钮） -->
+              <div class="form-group-wrapper">
+                <label for="username" class="form-label-icon">
+                  <i class="bi bi-person" id="username-icon"></i>
+                  <span id="username-label">帐号</span>
+                </label>
+                <div class="input-wrapper input-with-toggle">
+                  <input type="text" class="form-control form-input-enhanced" id="username" name="username"
+                    placeholder="请输入帐号" required />
+                  <button type="button" class="btn-toggle-login-type" id="toggleLoginType" title="切换登录方式">
+                    <i class="bi bi-arrow-left-right" id="toggle-icon"></i>
+                  </button>
+                </div>
+                <small class="form-hint" id="username-hint">使用用户名登录</small>
+              </div>
+
+              <!-- 密码输入 -->
+              <div class="form-group-wrapper">
+                <label for="password" class="form-label-icon">
+                  <i class="bi bi-lock"></i>
+                  <span>密码</span>
+                </label>
+                <div class="input-wrapper">
+                  <input type="password" class="form-control form-input-enhanced" id="password" name="password"
+                    placeholder="请输入密码" required />
+                  <button type="button" class="btn-toggle-password" id="togglePassword" title="显示/隐藏密码">
+                    <i class="bi bi-eye" id="password-eye-icon"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 滑块验证码 - 初始隐藏，填写完所有输入框后显示 -->
+              <div class="slider-captcha-container" id="sliderCaptchaContainer" style="display: none;">
+                <div class="slider-captcha-label">请拖动滑块完成验证</div>
+                <div class="slider-captcha-wrapper" id="sliderCaptchaWrapper">
+                  <div class="slider-captcha-track" id="sliderCaptchaTrack">
+                    <span id="sliderCaptchaText">拖动到右侧完成验证</span>
+                  </div>
+                  <div class="slider-captcha-slider" id="sliderCaptchaSlider"></div>
+                </div>
+                <input type="hidden" id="sliderCaptchaKey" />
+                <input type="hidden" id="sliderCaptchaX" />
+              </div>
+
+              <!-- 锁定提示 -->
+              <div id="lockAlert" class="lock-alert d-none">
+                <strong>⚠️ 账户已被锁定</strong>
+                <p id="lockMessage" class="mb-0"></p>
+              </div>
+
+              <div class="button-row mt-4">
+                <div class="button-group-primary">
+                  <button type="submit" class="btn btn-primary btn-login" id="loginBtn" disabled>
+                    <i class="bi bi-box-arrow-in-right me-2"></i>登录
+                  </button>
+                  <button type="button" id="register" name="register" class="btn btn-outline-secondary btn-register"
+                    title="如果您没有账号，请注册">
+                    <i class="bi bi-person-plus me-2"></i>注册
+                  </button>
+                </div>
+                <div class="button-group-secondary" id="buttonGroupSecondary">
+                  <button type="button" id="guestLoginBtn" class="btn btn-guest">
+                    <i class="bi bi-person-circle me-2"></i>游客登录
+                  </button>
+                  <button type="button" id="forgotPasswordBtn" class="btn btn-link-forgot">
+                    <i class="bi bi-key me-2"></i>忘记密码
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 注册规则弹窗 -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="registerModalLabel">用户注册</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- 注册规则说明 -->
+          <div class="alert alert-info mb-3">
+            <h6 class="alert-heading mb-2">注册规则：</h6>
+            <ul class="small mb-0">
+              <li><strong>学号：</strong>必须是10位数字</li>
+              <li><strong>用户名：</strong>数字/字母/下划线，最长16位</li>
+              <li><strong>密码：</strong>数字+字母组合，且包含大小写，最长16位</li>
+              <li><strong>邮箱：</strong>支持QQ邮箱(@qq.com)和网易邮箱(@163.com, @126.com, @yeah.net)，需通过验证码验证</li>
+            </ul>
+          </div>
+
+          <!-- 错误提示区域 -->
+          <div id="registerErrors" class="mb-3"></div>
+
+          <!-- 注册表单 -->
+          <form id="registerForm">
+            <!-- 学号 -->
+            <div class="mb-3">
+              <label for="register-college-id" class="form-label">
+                学号 <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="register-college-id" name="register-college-id"
+                placeholder="请输入10位数字学号" required maxlength="10" pattern="[0-9]{10}" />
+              <div class="form-text">请输入10位数字学号</div>
+            </div>
+
+            <!-- 用户名 -->
+            <div class="mb-3">
+              <label for="register-username" class="form-label">
+                用户名 <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="register-username" name="register-username"
+                placeholder="请输入用户名（字母、数字、下划线，最长16位）" required maxlength="16" 
+                pattern="[A-Za-z0-9_]{1,16}" />
+              <div class="form-text">支持字母、数字、下划线，最长16位</div>
+            </div>
+
+            <!-- 密码 -->
+            <div class="mb-3">
+              <label for="register-password" class="form-label">
+                密码 <span class="text-danger">*</span>
+              </label>
+              <input type="password" class="form-control" id="register-password" name="register-password"
+                placeholder="请输入密码（数字+字母，包含大小写）" required maxlength="16" />
+              <div class="form-text">需包含数字、小写字母、大写字母，最长16位</div>
+            </div>
+
+            <!-- 确认密码 -->
+            <div class="mb-3">
+              <label for="register-password-confirm" class="form-label">
+                确认密码 <span class="text-danger">*</span>
+              </label>
+              <input type="password" class="form-control" id="register-password-confirm" name="register-password-confirm"
+                placeholder="请再次输入密码" required maxlength="16" />
+            </div>
+
+            <!-- 邮箱 -->
+            <div class="mb-3">
+              <label for="register-email" class="form-label">
+                邮箱 <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <input type="email" class="form-control" id="register-email" name="register-email"
+                  placeholder="请输入QQ邮箱或网易邮箱" required />
+                <button type="button" class="btn btn-outline-primary" id="sendCodeBtn" onclick="sendEmailVerificationCode()">
+                  发送验证码
+                </button>
+              </div>
+              <div class="form-text">支持QQ邮箱(@qq.com)和网易邮箱(@163.com, @126.com, @yeah.net)</div>
+            </div>
+
+            <!-- 图形验证码（在发送验证码之前） -->
+            <div class="image-captcha-container" id="imageCaptchaContainer">
+              <label class="form-label">
+                图形验证码 <span class="text-danger">*</span>
+              </label>
+              <div class="image-captcha-wrapper">
+                <div class="image-captcha-image" id="imageCaptchaImage">
+                  <span class="text-muted">点击刷新按钮加载验证码</span>
+                </div>
+                <input type="text" class="form-control image-captcha-input" id="imageCaptchaCode" 
+                  placeholder="请输入验证码" maxlength="4" />
+                <button type="button" class="image-captcha-refresh" id="imageCaptchaRefresh" onclick="refreshImageCaptcha()">
+                  刷新
+                </button>
+              </div>
+              <input type="hidden" id="imageCaptchaKey" />
+              <div class="form-text">请先完成图形验证码验证，才能发送邮箱验证码</div>
+            </div>
+
+            <!-- 邮箱验证码 -->
+            <div class="mb-3">
+              <label for="register-email-code" class="form-label">
+                邮箱验证码 <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="register-email-code" name="register-email-code"
+                placeholder="请输入邮箱收到的验证码" required maxlength="6" pattern="[0-9]{6}" />
+              <div class="form-text">验证码已发送到您的邮箱，请查收（6位数字）</div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" id="confirmRegisterBtn" class="btn btn-primary">提交注册</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="login-footer mt-auto">
+    <div class="container">
+      <p>Contact us: <a href="mailto:contact@example.com" style="color: rgba(255, 255, 255, 0.9);">contact@example.com</a></p>
+      <p>&copy; 2023 Contract Chat. All rights reserved. | Powered by Contract Chat Team | Version 1.0.0</p>
+    </div>
+  </footer>
+
+  <!-- 忘记密码弹窗 -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="forgotPasswordModalLabel">
+            <i class="bi bi-key me-2"></i>重置密码
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- 错误提示区域 -->
+          <div id="forgotPasswordErrors" class="mb-3"></div>
+
+          <!-- 忘记密码表单 -->
+          <form id="forgotPasswordForm">
+            <!-- 用户名或邮箱 -->
+            <div class="mb-3">
+              <label for="forgot-username" class="form-label">
+                用户名或邮箱 <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="forgot-username" name="forgot-username"
+                placeholder="请输入用户名或邮箱" required />
+              <div class="form-text">请输入您注册时使用的用户名或邮箱</div>
+            </div>
+
+            <!-- 邮箱 -->
+            <div class="mb-3">
+              <label for="forgot-email" class="form-label">
+                邮箱 <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <input type="email" class="form-control" id="forgot-email" name="forgot-email"
+                  placeholder="请输入绑定的邮箱" required />
+                <button type="button" class="btn btn-outline-primary" id="forgotSendCodeBtn" onclick="sendForgotPasswordCode()">
+                  发送验证码
+                </button>
+              </div>
+              <div class="form-text">支持QQ邮箱(@qq.com)和网易邮箱(@163.com, @126.com, @yeah.net)</div>
+            </div>
+
+            <!-- 图形验证码 -->
+            <div class="image-captcha-container" id="forgotImageCaptchaContainer">
+              <label class="form-label">
+                图形验证码 <span class="text-danger">*</span>
+              </label>
+              <div class="image-captcha-wrapper">
+                <div class="image-captcha-image" id="forgotImageCaptchaImage">
+                  <span class="text-muted">点击刷新按钮加载验证码</span>
+                </div>
+                <input type="text" class="form-control image-captcha-input" id="forgotImageCaptchaCode" 
+                  placeholder="请输入验证码" maxlength="4" />
+                <button type="button" class="image-captcha-refresh" id="forgotImageCaptchaRefresh" onclick="refreshForgotImageCaptcha()">
+                  刷新
+                </button>
+              </div>
+              <input type="hidden" id="forgotImageCaptchaKey" />
+              <div class="form-text">请先完成图形验证码验证，才能发送邮箱验证码</div>
+            </div>
+
+            <!-- 邮箱验证码 -->
+            <div class="mb-3">
+              <label for="forgot-email-code" class="form-label">
+                邮箱验证码 <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" id="forgot-email-code" name="forgot-email-code"
+                placeholder="请输入邮箱收到的验证码" required maxlength="6" pattern="[0-9]{6}" />
+              <div class="form-text">验证码已发送到您的邮箱，请查收（6位数字）</div>
+            </div>
+
+            <!-- 新密码 -->
+            <div class="mb-3">
+              <label for="forgot-new-password" class="form-label">
+                新密码 <span class="text-danger">*</span>
+              </label>
+              <input type="password" class="form-control" id="forgot-new-password" name="forgot-new-password"
+                placeholder="请输入新密码（数字+字母，包含大小写）" required maxlength="16" />
+              <div class="form-text">需包含数字、小写字母、大写字母，最长16位</div>
+            </div>
+
+            <!-- 确认新密码 -->
+            <div class="mb-3">
+              <label for="forgot-confirm-password" class="form-label">
+                确认新密码 <span class="text-danger">*</span>
+              </label>
+              <input type="password" class="form-control" id="forgot-confirm-password" name="forgot-confirm-password"
+                placeholder="请再次输入新密码" required maxlength="16" />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="button" id="confirmForgotPasswordBtn" class="btn btn-primary">重置密码</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (for components like alerts if needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- 登录页交互脚本 -->
+  <script src="/src/pages/LoginPage/js/login.js"></script>
+</body>
+
+</html>

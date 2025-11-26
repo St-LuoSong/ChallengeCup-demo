@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title id="levelTitle">法律学习小游戏 - 遗失的手机</title>
+    <link rel="icon" href="/src/assets/Imgs/gameicon.png" type="image/png">
+    <link rel="stylesheet" href="/src/pages/GAME_LEVEL_Page/Css/style.css">
+</head>
+
+<body>
+
+<div class="game-container">
+    <header class="header">
+        <h1 class="game-title" id="levelTitleHeader">法律学习小游戏：遗失的手机</h1>
+        <button class="btn-help">?</button>
+    </header>
+
+    <main class="main-area">
+
+        <!-- 左侧：证据列表 -->
+        <section class="evidence-section">
+            <h2>证据列表</h2>
+            <div id="evidenceList" class="evidence-list">
+                <!-- 证据将通过JavaScript动态生成 -->
+            </div>
+            <!-- 答题卡 -->
+            <div class="answer-card-section">
+                <h2>答题卡</h2>
+                <div id="answerCard" class="answer-card">
+                    <!-- 答题卡将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 中间：内容展示区（证据详情/答题区） -->
+        <section class="content-display-area" id="contentDisplayArea">
+            <div id="evidenceDetailView" class="evidence-detail-view" style="display: none;">
+                <h3 id="evidenceDetailTitle"></h3>
+                <div id="evidenceDetailContent"></div>
+            </div>
+            <div id="questionView" class="question-view">
+                <!-- 答题区将通过JavaScript动态生成 -->
+            </div>
+        </section>
+
+        <!-- 右侧下方：能力加点 -->
+        <aside class="ability-section">
+            <h2>能力加点</h2>
+            <div id="abilityList" class="ability-list">
+                <!-- 能力列表将通过JavaScript动态生成 -->
+            </div>
+        </aside>
+        <!-- 右侧上方：法条检索 -->
+        <aside class="Law-Search">
+            <textarea></textarea>
+            <button>搜索</button>
+            <div id = "LawList" class="Law-List">
+                <!-- 用户通过在输入框输入法条信息，根据法条信息在数据库中进行检索，找出相关的法律条文以列表展示 -->
+            </div>
+        </aside> 
+
+    </main>
+
+    <!-- 辩论答题区 -->
+    <section class="debate-section" id="debateSection">
+        <!-- 答题区将通过JavaScript动态生成 -->  
+    </section>
+
+    <!-- 状态栏 -->
+    <footer class="status-bar">
+        <span class="score">积分: <span id="scoreValue">0</span></span>
+        <span class="progress">题目进度: <span id="questionProgress">0/0</span></span>
+        <span class="status">状态: <span id="gameStatus">调查中</span></span>
+        <button class="btn-end-answer">结束答题</button>
+        <button class="btn-return-main-menu">返回主菜单</button>
+    </footer>
+
+</div>
+
+    <script src="/src/pages/GAME_LEVEL_Page/Js/game.js"></script>
+</body>
+</html>
